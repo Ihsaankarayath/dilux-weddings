@@ -159,7 +159,7 @@
   --whatsapp: oklch(0.72 0.2 145);
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 button, a { -webkit-tap-highlight-color: transparent; }
 .content-shell { width: min(100%, 810px); margin-inline: auto; position: relative; }
 .section-cream { background: var(--cream); }
@@ -172,6 +172,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero > img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: grayscale(1); }
 .hero-logo { position: absolute; top: 7.4%; left: 50%; transform: translateX(-50%); }
 .hero-logo .brand-mark { font-size: clamp(6rem, 26vw, 13rem); }
+.hero-logo small { position: absolute; left: 15%; top: 45%; color: var(--cream-soft); font-size: clamp(.28rem, 1.1vw, .55rem); white-space: nowrap; }
 .hero-corner { position: absolute; right: -1.1rem; bottom: 1.7rem; }
 .hero-corner .brand-mark { color: var(--brown); font-size: 4.8rem; }
 .menu-trigger, .menu-close { position: absolute; z-index: 40; color: var(--cream); width: 54px; height: 54px; display: grid; place-items: center; }

@@ -71,7 +71,7 @@ function Navigation({ open, setOpen }: { open: boolean; setOpen: (open: boolean)
 
 function Hero() {
   const [open, setOpen] = useState(false);
-  return <section id="home" className="hero"><img src={hero} alt="Bride and groom standing beside a large window" fetchPriority="high" /><Navigation open={open} setOpen={setOpen} /><div className="hero-logo"><Mark /></div><div className="hero-corner"><Mark /></div></section>;
+  return <section id="home" className="hero"><img src={hero} alt="Bride and groom standing beside a large window" fetchPriority="high" /><Navigation open={open} setOpen={setOpen} /><div className="hero-logo"><Mark /><small>Dilux Weddings</small></div><div className="hero-corner"><Mark /></div></section>;
 }
 
 function Intro() {
