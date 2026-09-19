@@ -19,6 +19,9 @@
  */
 
 @theme inline {
+  --font-serif: "Bodoni Moda", serif;
+  --font-display: "Italiana", serif;
+  --font-sans: "Manrope", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -63,19 +66,19 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --background: oklch(0.94 0.022 85);
+  --foreground: oklch(0.29 0.035 75);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
+  --primary: oklch(0.29 0.035 75);
+  --primary-foreground: oklch(0.94 0.022 85);
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
   --muted: oklch(0.968 0.007 247.896);
   --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
+  --accent: oklch(0.68 0.09 85);
   --accent-foreground: oklch(0.208 0.042 265.755);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
@@ -140,5 +143,148 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    margin: 0;
+    font-family: var(--font-serif);
+    overflow-x: hidden;
   }
 }
+
+:root {
+  --cream: oklch(0.94 0.022 85);
+  --brown: oklch(0.29 0.035 75);
+  --taupe: oklch(0.72 0.033 82);
+  --gold: oklch(0.68 0.09 85);
+  --cream-soft: oklch(0.965 0.014 85);
+  --ghost: oklch(0.78 0.045 83 / 18%);
+  --whatsapp: oklch(0.72 0.2 145);
+}
+
+html { scroll-behavior: smooth; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.content-shell { width: min(100%, 810px); margin-inline: auto; position: relative; }
+.section-cream { background: var(--cream); }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+.brand-mark { color: var(--cream-soft); font-family: var(--font-display); font-size: 5.6rem; line-height: .75; letter-spacing: -.04em; }
+.brand-mark span { font-size: .67em; }
+.brand-mark-pale { color: var(--ghost); }
+.hero { height: 100svh; min-height: 650px; position: relative; background: var(--brown); overflow: hidden; }
+.hero > img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: grayscale(1); }
+.hero-logo { position: absolute; top: 7.4%; left: 50%; transform: translateX(-50%); }
+.hero-logo .brand-mark { font-size: clamp(6rem, 26vw, 13rem); }
+.hero-corner { position: absolute; right: -1.1rem; bottom: 1.7rem; }
+.hero-corner .brand-mark { color: var(--brown); font-size: 4.8rem; }
+.menu-trigger, .menu-close { position: absolute; z-index: 40; color: var(--cream); width: 54px; height: 54px; display: grid; place-items: center; }
+.menu-trigger { top: 5.5%; left: 5%; }
+.menu-trigger svg { width: 34px; stroke-width: 1; }
+.menu-panel { position: fixed; inset: 0; z-index: 70; background: var(--brown); color: var(--cream); display: grid; place-items: center; opacity: 0; visibility: hidden; transition: .45s ease; }
+.menu-panel-open { opacity: 1; visibility: visible; }
+.menu-panel > .brand-mark { position: absolute; top: 10%; }
+.menu-close { top: 3%; right: 5%; }
+.menu-panel nav { display: flex; flex-direction: column; text-align: center; gap: 1.1rem; }
+.menu-panel nav button { font-family: var(--font-serif); font-size: 2.25rem; font-style: italic; transition: color .2s; }
+.menu-panel nav button:hover { color: var(--gold); }
+.intro { padding: 3.5rem 0 0; overflow: hidden; }
+.intro h1 { padding: 0 6%; font-family: var(--font-display); font-size: clamp(2rem, 7.5vw, 4rem); line-height: .98; white-space: nowrap; font-weight: 400; }
+.intro h1 span { display: block; margin-left: 24%; }
+.intro h1 em { font-family: var(--font-serif); text-transform: lowercase; font-weight: 400; }
+.intro-images { min-height: 520px; position: relative; margin-top: -.3rem; }
+.intro-images > img { width: 38%; aspect-ratio: .75; object-fit: cover; margin-left: 9.3%; filter: grayscale(1); }
+.intro-right { position: absolute; width: 38%; top: 18%; right: 9.2%; }
+.intro-right img { width: 100%; aspect-ratio: .68; object-fit: cover; filter: grayscale(1); }
+.intro-right small { position: absolute; bottom: .2rem; left: .2rem; color: var(--cream); font-size: 1.2rem; }
+.intro-copy { padding: 2rem 6% 3.2rem; position: relative; }
+.intro-copy > p:first-child, .statement > .content-shell > p:not(.eyebrow) { font-size: clamp(1.18rem, 3.2vw, 1.55rem); line-height: 1.72; }
+.gold-line, .light-line, .footer-line { width: 8rem; height: 1px; background: var(--gold); margin: 1.8rem 0; }
+.eyebrow { color: var(--gold); font-family: var(--font-sans); font-size: .73rem; letter-spacing: .24em; }
+.intro-copy .brand-mark { position: absolute; right: -2.5rem; bottom: -.5rem; font-size: 10rem; }
+.intro-bride { display: block; width: 70%; height: 590px; object-fit: cover; object-position: top center; margin-left: 30%; filter: grayscale(1); }
+.statement { padding: 7rem 6% 0; background: linear-gradient(to bottom, var(--cream) 78%, var(--taupe)); }
+.statement h2 { font-family: var(--font-display); font-size: clamp(2.2rem, 6.7vw, 3.65rem); line-height: 1.12; font-weight: 400; }
+.statement h2 em { font-family: var(--font-serif); font-weight: 400; }
+.statement .eyebrow { margin-top: 2.8rem; }
+.laurel { width: min(55%, 410px); margin: 7rem auto 0; padding-bottom: 13rem; }
+.weddings { background: var(--taupe); padding: 5rem 5% 8rem; color: var(--brown); }
+.weddings h2 { font-family: var(--font-sans); font-size: clamp(3.5rem, 10vw, 6rem); line-height: 1.06; font-weight: 300; }
+.weddings h2 em { font-family: var(--font-serif); font-weight: 400; }
+.light-line { background: var(--cream-soft); margin: 4rem 0; width: 10rem; }
+.wedding-card { position: relative; margin-bottom: 7rem; }
+.wedding-label { color: var(--cream-soft); font-family: var(--font-sans); font-weight: 300; font-size: clamp(1.65rem, 5vw, 2.5rem); margin-bottom: 1.4rem; }
+.wedding-image { position: relative; }
+.wedding-image img { width: 100%; aspect-ratio: 1.2; object-fit: cover; }
+.wedding-image .brand-mark { position: absolute; bottom: .2rem; right: .5rem; font-size: 3rem; }
+.wedding-card h3 { color: var(--cream-soft); font-size: clamp(2.25rem, 7vw, 4rem); line-height: 1.05; font-weight: 400; font-style: italic; margin: 2.5rem 0; }
+.wedding-place { color: var(--cream-soft); font-size: 1.65rem; line-height: 1.15; font-style: italic; }
+.wedding-place span { font-style: normal; font-size: 1.3rem; }
+.wedding-card .ghost-mark { position: absolute; left: -7%; bottom: -6rem; opacity: .14; }
+.wedding-card .ghost-mark .brand-mark { color: var(--brown); font-size: 9rem; }
+.films { background: var(--brown); color: var(--cream-soft); padding: 5rem 5% 8rem; }
+.film-label { text-align: center; font-family: var(--font-sans); font-size: .9rem; margin-bottom: 3rem; }
+.play-card { width: 100%; position: relative; overflow: hidden; border-radius: 3.5rem; display: block; }
+.play-card img { width: 100%; aspect-ratio: 1.76; object-fit: cover; transition: transform .5s ease; }
+.play-card:hover img { transform: scale(1.02); }
+.play-icon { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%,-50%); border: 2px solid var(--cream-soft); border-radius: 50%; width: 60px; height: 60px; display: grid; place-items: center; color: var(--cream-soft); }
+.play-icon svg { width: 25px; }
+.play-card small { position: absolute; bottom: 1rem; left: 50%; color: var(--cream-soft); }
+.films h2 { font-family: var(--font-display); font-size: clamp(3rem, 9vw, 5rem); line-height: 1.04; font-weight: 400; margin: 2.5rem 0 2rem; }
+.films h2 em { font-family: var(--font-serif); color: var(--gold); font-weight: 400; }
+.films .content-shell > p:not(.film-label) { font-family: var(--font-sans); font-size: clamp(1.2rem, 3.4vw, 1.75rem); line-height: 1.35; margin-bottom: 7rem; }
+.video-modal { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: color-mix(in oklab, var(--brown) 94%, transparent); color: var(--cream); }
+.video-modal > button { position: absolute; top: 2rem; right: 2rem; }
+.video-modal > div { text-align: center; font-size: 2.5rem; }
+.video-modal a { display: block; color: var(--gold); font-family: var(--font-sans); font-size: 1rem; margin-top: 1rem; }
+.quote-section { min-height: 900px; background: linear-gradient(to bottom, var(--brown), var(--cream) 36%); padding: 24rem 5% 7rem; }
+.quote-wrap { position: relative; max-width: 760px; margin: auto; text-align: center; }
+.quote-mark { position: absolute; left: 0; top: -7rem; color: var(--ghost); font-size: 18rem; line-height: 1; }
+.portrait { width: 170px; height: 170px; object-fit: cover; border: 2px solid var(--gold); border-radius: 50%; position: relative; z-index: 2; margin: auto; }
+.signature { position: absolute; width: 70%; left: 15%; top: 5rem; opacity: .2; }
+.quote-wrap blockquote { font-family: var(--font-display); font-size: clamp(2.5rem, 7vw, 4.2rem); line-height: 1.35; margin-top: 3rem; }
+.quote-wrap blockquote span { color: color-mix(in oklab, var(--brown) 20%, var(--cream)); }
+.quote-wrap cite { display: block; font-size: 1.7rem; margin-top: 2rem; }
+.testimonials { padding: 5rem 5% 6rem; }
+.testimonial-heading { position: relative; }
+.testimonial-heading h2, .contact h2 { font-family: var(--display); font-family: var(--font-display); font-size: clamp(3.2rem, 9vw, 5.5rem); line-height: .94; font-weight: 400; }
+.testimonial-heading h2 > span, .contact h2 > span { display: inline-block; width: .72em; height: .72em; position: relative; }
+.rings { display: inline-grid; place-items: center; position: absolute; inset: 0; }
+.rings i { position: absolute; width: 100%; height: 100%; border: 2px solid var(--gold); border-radius: 50%; }
+.rings i:nth-child(2) { width: 76%; height: 76%; }.rings i:nth-child(3) { width: 51%; height: 51%; }.rings i:nth-child(4) { width: 25%; height: 25%; }
+.testimonial-heading .ghost-mark { position: absolute; right: -7%; bottom: -3rem; opacity: .08; }
+.testimonial-heading .ghost-mark .brand-mark { color: var(--brown); font-size: 10rem; }
+.testimonial-list { margin-top: 3rem; display: grid; gap: 3.5rem; }
+.testimonial-card { background: var(--taupe); border-radius: 2rem; padding: 3.5rem 6% 3rem; min-height: 440px; position: relative; overflow: hidden; }
+.testimonial-card > img { width: 78px; height: 78px; object-fit: cover; border-radius: 50%; border: 2px solid var(--brown); }
+.testimonial-card > p { margin: 2.5rem 0 2rem; font-size: clamp(1.1rem, 2.8vw, 1.45rem); line-height: 1.43; position: relative; z-index: 1; }
+.testimonial-card h3 { font-size: 1.75rem; font-style: italic; font-weight: 400; }
+.testimonial-card small { display: block; font-family: var(--font-sans); font-size: .62rem; margin-top: .5rem; }
+.stars { color: var(--gold); letter-spacing: .08em; font-size: 1.35rem; margin-top: .65rem; }
+.card-rings { position: absolute; width: 210px; height: 210px; border: 2px solid var(--gold); border-radius: 50%; right: -105px; bottom: -110px; }
+.card-rings::after { content: ""; position: absolute; inset: 9px; border: 2px solid var(--gold); border-radius: 50%; }
+.contact { padding: 8rem 5% 7rem; text-align: center; }
+.contact h2 { white-space: nowrap; }
+.contact .gold-line { width: 80%; margin: 7rem auto 0; }
+footer { min-height: 1250px; background: var(--brown); color: var(--cream-soft); text-align: center; padding: 12rem 7% 5rem; }
+.footer-logo { font-family: var(--font-display); font-size: clamp(5rem, 17vw, 9rem); line-height: .7; }
+.footer-logo > span { position: relative; display: inline-block; }
+.footer-logo .rings { width: .55em; height: .55em; right: -.1em; top: .05em; left: auto; }
+.footer-logo small { display: block; font-family: var(--font-serif); font-size: .28em; letter-spacing: .3em; margin-top: .8em; }
+footer > p { font-size: clamp(2.1rem, 6vw, 3.5rem); margin-top: 9rem; }
+.footer-line { width: 88%; margin: 1.8rem auto; }
+.quote-link { color: var(--gold); font-size: 2rem; }
+.footer-contact { display: flex; flex-direction: column; gap: 2rem; font-size: 1.7rem; margin-top: 10rem; }
+.socials { display: flex; justify-content: center; gap: 1rem; margin-top: 3.5rem; }
+.socials a { width: 66px; height: 66px; border-radius: 50%; background: var(--cream-soft); color: var(--brown); display: grid; place-items: center; }
+.locations { color: var(--gold); font-size: 1.35rem; margin-top: 3rem; }
+.legal { margin-top: 10rem; font-size: 1.2rem; line-height: 2.2; }
+.whatsapp { position: fixed; z-index: 60; right: 1.25rem; bottom: 1.25rem; width: 62px; height: 62px; border-radius: 50%; background: var(--whatsapp); color: var(--cream-soft); display: grid; place-items: center; box-shadow: 0 8px 28px color-mix(in oklab, var(--brown) 30%, transparent); }
+.whatsapp svg { width: 35px; fill: currentColor; }
+
+@media (min-width: 900px) {
+  .hero { height: min(100svh, 1200px); max-width: 1080px; margin: auto; }
+  .intro h1 { padding-inline: 0; }.intro-images { min-height: 650px; }.intro-images > img { margin-left: 0; }.intro-right { right: 0; }
+  .intro-copy { padding-inline: 0; }.intro-bride { width: 64%; height: 720px; margin-left: 36%; }
+  .statement { padding-inline: 0; }.weddings, .films, .testimonials { padding-inline: 0; }
+  .testimonial-list { grid-template-columns: repeat(2, 1fr); align-items: start; }.testimonial-card { min-height: 650px; }
+  .contact { padding-block: 10rem; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; }.reveal { opacity: 1; transform: none; transition: none; } }
