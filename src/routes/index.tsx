@@ -55,7 +55,7 @@ function Rings() {
 }
 
 function Navigation({ open, setOpen }: { open: boolean; setOpen: (open: boolean) => void }) {
-  const links = [["Home", "home"], ["About", "about"], ["Weddings", "weddings"], ["Films", "films"], ["Testimonials", "testimonials"], ["Contact", "contact"]];
+  const links: ReadonlyArray<readonly [string, string]> = [["Home", "home"], ["About", "about"], ["Weddings", "weddings"], ["Films", "films"], ["Testimonials", "testimonials"], ["Contact", "contact"]];
   const go = (id: string) => { setOpen(false); window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }), 80); };
   return (
     <>
@@ -115,7 +115,7 @@ function Contact() {
 }
 
 function Footer() {
-  return <footer><div className="footer-logo">DILU<span>X<Rings/></span><small>WEDDINGS</small></div><p>Let us tell your story</p><div className="footer-line"/><a className="quote-link" href="https://wa.me/917012707814" target="_blank" rel="noreferrer">Get Quotes</a><div className="footer-contact"><a href="mailto:diluxwedding@gmail.com">diluxwedding@gmail.com</a><a href="tel:+917012707814">+91 7012707814</a></div><div className="socials"><a href="https://youtube.com" aria-label="YouTube" target="_blank" rel="noreferrer"><Youtube/></a><a href="https://instagram.com" aria-label="Instagram" target="_blank" rel="noreferrer"><Instagram/></a><a href="https://facebook.com" aria-label="Facebook" target="_blank" rel="noreferrer"><Facebook/></a></div><p className="locations">Kerala | Bangalore | Dubai</p><div className="legal"><p>All Images and Videos Are Copyrighted © 2025</p><p>Dilux Weddings - ESTD 2019</p><a href="/privacy">Privacy Policy</a></div></footer>;
+  return <footer><div className="footer-logo">DILU<span>X<Rings/></span><small>WEDDINGS</small></div><p>Let us tell your story</p><div className="footer-line"/><a className="quote-link" href="https://wa.me/917012707814" target="_blank" rel="noreferrer">Get Quotes</a><div className="footer-contact"><a href="mailto:diluxwedding@gmail.com">diluxwedding@gmail.com</a><a href="tel:+917012707814">+91 7012707814</a></div><div className="socials"><a href="https://youtube.com" aria-label="YouTube" target="_blank" rel="noreferrer"><Youtube/></a><a href="https://instagram.com" aria-label="Instagram" target="_blank" rel="noreferrer"><Instagram/></a><a href="https://facebook.com" aria-label="Facebook" target="_blank" rel="noreferrer"><Facebook/></a></div><p className="locations">Kerala | Bangalore | Dubai</p><div className="legal"><p>All Images and Videos Are Copyrighted © 2025</p><p>Dilux Weddings - ESTD 2019</p><a href="mailto:diluxwedding@gmail.com?subject=Privacy%20Policy">Privacy Policy</a></div></footer>;
 }
 
 function WhatsApp() {
