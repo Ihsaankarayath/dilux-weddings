@@ -7,7 +7,14 @@ import laurel from "@/assets/dilux/laurel.webp";
 const LOCATIONS = ["Kerala", "Bangalore", "Dubai", "Other"] as const;
 const SERVICES = ["Photography", "Wedding Film", "Both", "Pre-wedding", "Other"] as const;
 
-type Errors = Partial<Record<string, string>>;
+type Errors = {
+  name?: string;
+  phone?: string;
+  email?: string;
+  weddingDate?: string;
+  location?: string;
+  otherLocation?: string;
+};
 
 export function BookingForm() {
   const send = useServerFn(submitEnquiry);
