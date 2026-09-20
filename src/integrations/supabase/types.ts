@@ -14,7 +14,48 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      enquiries: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          location: string
+          message: string | null
+          name: string
+          other_location: string | null
+          partner_name: string | null
+          phone: string
+          services: string[]
+          wedding_date: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          location: string
+          message?: string | null
+          name: string
+          other_location?: string | null
+          partner_name?: string | null
+          phone: string
+          services?: string[]
+          wedding_date: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          location?: string
+          message?: string | null
+          name?: string
+          other_location?: string | null
+          partner_name?: string | null
+          phone?: string
+          services?: string[]
+          wedding_date?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
