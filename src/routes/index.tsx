@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, Play, X } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
+import { BookingForm } from "@/components/booking-form";
 
 import hero from "@/assets/dilux/hero.webp";
 import introCouple from "@/assets/dilux/intro-couple.webp";
@@ -112,7 +113,7 @@ function Testimonials() {
 }
 
 function Contact() {
-  return <section id="contact" className="contact section-cream reveal"><h2>GET IN T<span><Rings/></span>UCH</h2><div className="gold-line"/></section>;
+  return <section id="contact" className="contact section-cream reveal"><h2>GET IN T<span><Rings/></span>UCH</h2><div className="gold-line"/><div id="booking" className="booking-wrap"><BookingForm/></div></section>;
 }
 
 

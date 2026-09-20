@@ -373,3 +373,31 @@ footer > p { font-size: clamp(2.1rem, 6vw, 3.5rem); margin-top: 9rem; }
 @media (min-width: 900px) {
   .legal-wrap { padding: 2rem 2rem 5rem; }
 }
+
+/* --- Booking enquiry form --- */
+.booking-wrap { max-width: 640px; margin: 4.5rem auto 0; text-align: left; }
+.booking-form { display: flex; flex-direction: column; gap: 2.6rem; }
+.booking-form .field { display: flex; flex-direction: column; }
+.booking-form label, .booking-form .field-label { color: var(--gold); font-family: var(--font-sans); font-size: .68rem; letter-spacing: .24em; margin-bottom: .7rem; }
+.booking-form input, .booking-form select, .booking-form textarea {
+  background: transparent; border: 0; border-bottom: 1px solid var(--gold); border-radius: 0;
+  color: var(--brown); font-family: var(--font-serif); font-size: 1.05rem;
+  padding: .55rem 0; width: 100%; outline: none; transition: border-color .25s ease;
+}
+.booking-form textarea { resize: vertical; line-height: 1.6; }
+.booking-form input:focus, .booking-form select:focus, .booking-form textarea:focus { border-bottom-color: var(--brown); }
+.booking-form select { appearance: none; }
+.field-error { color: color-mix(in oklab, var(--gold) 72%, var(--brown)); font-family: var(--font-serif); font-size: .88rem; font-style: italic; margin-top: .5rem; }
+.chip-row { display: flex; flex-wrap: wrap; gap: .6rem; }
+.chip { background: transparent; border: 1px solid var(--gold); color: var(--brown); border-radius: 999px; padding: .5rem 1.1rem; font-family: var(--font-sans); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; transition: background .25s ease, color .25s ease; }
+.chip-on { background: var(--gold); color: var(--cream); }
+.honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.booking-submit { align-self: flex-start; background: transparent; border: 1px solid var(--gold); color: var(--gold); font-family: var(--font-sans); font-size: .74rem; letter-spacing: .26em; text-transform: uppercase; padding: 1rem 2.4rem; cursor: pointer; transition: background .3s ease, color .3s ease; }
+.booking-submit:hover:not(:disabled) { background: var(--gold); color: var(--cream); }
+.booking-submit:disabled { opacity: .6; cursor: default; }
+.booking-fail a { color: inherit; text-decoration: underline; }
+.booking-consent { font-family: var(--font-serif); font-size: .85rem; color: color-mix(in oklab, var(--brown) 75%, var(--cream)); }
+.booking-consent a { color: var(--gold); text-decoration: underline; }
+.booking-thanks { max-width: 640px; margin: 4.5rem auto 0; text-align: center; }
+.booking-thanks img { width: 120px; margin: 0 auto 2rem; display: block; }
+.booking-thanks p { font-family: var(--font-display); font-size: clamp(1.5rem, 4.6vw, 2.2rem); line-height: 1.45; color: var(--brown); }
