@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Facebook, Instagram, Menu, Play, X, Youtube } from "lucide-react";
+import { SiteFooter } from "@/components/site-footer";
 
 import hero from "@/assets/dilux/hero.webp";
 import introCouple from "@/assets/dilux/intro-couple.webp";
@@ -114,9 +115,6 @@ function Contact() {
   return <section id="contact" className="contact section-cream reveal"><h2>GET IN T<span><Rings/></span>UCH</h2><div className="gold-line"/></section>;
 }
 
-function Footer() {
-  return <footer><div className="footer-logo">DILU<span>X<Rings/></span><small>WEDDINGS</small></div><p>Let us tell your story</p><div className="footer-line"/><a className="quote-link" href="https://wa.me/917012707814" target="_blank" rel="noreferrer">Get Quotes</a><div className="footer-contact"><a href="mailto:diluxwedding@gmail.com">diluxwedding@gmail.com</a><a href="tel:+917012707814">+91 7012707814</a></div><div className="socials"><a href="https://youtube.com" aria-label="YouTube" target="_blank" rel="noreferrer"><Youtube/></a><a href="https://instagram.com" aria-label="Instagram" target="_blank" rel="noreferrer"><Instagram/></a><a href="https://facebook.com" aria-label="Facebook" target="_blank" rel="noreferrer"><Facebook/></a></div><p className="locations">Kerala | Bangalore | Dubai</p><div className="legal"><p>All Images and Videos Are Copyrighted © 2025</p><p>Dilux Weddings - ESTD 2019</p><a href="mailto:diluxwedding@gmail.com?subject=Privacy%20Policy">Privacy Policy</a></div></footer>;
-}
 
 function WhatsApp() {
   return <a className="whatsapp" href="https://wa.me/917012707814" target="_blank" rel="noreferrer" aria-label="Chat with Dilux Weddings on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 12 0 0 0-10.3 18.2L4 28l6-1.6A12 12 0 1 0 16 4Zm0 2.2a9.8 9.8 0 0 1 0 19.6 9.7 9.7 0 0 1-5-1.4l-3.5.9 1-3.4A9.8 9.8 0 0 1 16 6.2Zm-3 4.4c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.2 5 4.3 2.5 1 3 .8 3.6.7.5 0 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.7-.5l-2.3-1c-.3-.2-.6-.1-.8.2l-1 1.2c-.2.3-.4.3-.8.1a8 8 0 0 1-2.3-1.4 8.7 8.7 0 0 1-1.6-2c-.2-.4 0-.6.1-.8l.5-.6.3-.6c.1-.2 0-.5 0-.7l-1-2.4c-.3-.6-.6-.5-.8-.5Z"/></svg></a>;
@@ -124,5 +122,5 @@ function WhatsApp() {
 
 function DiluxPage() {
   useEffect(() => { const observer = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting && e.target.classList.add("is-visible")), { threshold: .08 }); document.querySelectorAll(".reveal").forEach(el => observer.observe(el)); return () => observer.disconnect(); }, []);
-  return <main><Hero/><Intro/><Statement/><Weddings/><Films/><QuoteSection/><Testimonials/><Contact/><Footer/><WhatsApp/></main>;
+  return <main><Hero/><Intro/><Statement/><Weddings/><Films/><QuoteSection/><Testimonials/><Contact/><SiteFooter/><WhatsApp/></main>;
 }
