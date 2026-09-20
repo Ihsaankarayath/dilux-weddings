@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Facebook, Instagram, Menu, Play, X, Youtube } from "lucide-react";
+import { Menu, Play, X } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
 
 import hero from "@/assets/dilux/hero.webp";
