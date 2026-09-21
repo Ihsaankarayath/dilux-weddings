@@ -83,12 +83,23 @@ export const submitEnquiry = createServerFn({ method: "POST" })
         ? `Other — ${data.otherLocation}`
         : data.location;
 
+    const days = [...data.weddingDays].sort((a, b) => a.date.localeCompare(b.date));
+    const pretty = (value: string) => {
+      const [y, m, d] = value.split("-").map(Number);
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      return y && m && d ? `${d} ${months[m - 1]} ${y}` : value;
+    };
+    const dateList = days
+      .map((day) => (day.event ? `${pretty(day.date)} (${day.event})` : pretty(day.date)))
+      .join(", ");
+
     const { error } = await supabase.from("enquiries").insert({
       name: data.name,
       partner_name: data.partnerName || null,
       phone: data.phone,
       email: data.email,
-      wedding_date: data.weddingDate,
+      wedding_date: days[0]!.date,
+      wedding_dates: days.map((day) => ({ date: day.date, event: day.event || null })),
       location: data.location,
       other_location: data.otherLocation || null,
       services: data.services,
@@ -104,7 +115,7 @@ export const submitEnquiry = createServerFn({ method: "POST" })
       ["Partner's name", data.partnerName || "—"],
       ["Phone / WhatsApp", data.phone],
       ["Email", data.email],
-      ["Wedding date", data.weddingDate],
+      ["Wedding dates", dateList],
       ["Wedding location", place],
       ["Needs", data.services.length ? data.services.join(", ") : "—"],
       ["About their day", data.message || "—"],
@@ -112,7 +123,10 @@ export const submitEnquiry = createServerFn({ method: "POST" })
 
     await sendMail({
       to: "diluxwedding@gmail.com",
-      subject: `New enquiry from ${data.name} - ${data.weddingDate}`,
+      subject:
+        days.length > 1
+          ? `New enquiry from ${data.name} - ${pretty(days[0]!.date)} (+${days.length - 1} more days)`
+          : `New enquiry from ${data.name} - ${pretty(days[0]!.date)}`,
       html: `<h2 style="font-family:Georgia,serif">New enquiry</h2><table cellpadding="6" style="font-family:Georgia,serif;font-size:15px">${rows
         .map(
           ([label, value]) =>
