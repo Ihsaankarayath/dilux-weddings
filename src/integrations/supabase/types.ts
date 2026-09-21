@@ -27,6 +27,7 @@ export type Database = {
           phone: string
           services: string[]
           wedding_date: string
+          wedding_dates: Json
         }
         Insert: {
           created_at?: string
@@ -40,6 +41,7 @@ export type Database = {
           phone: string
           services?: string[]
           wedding_date: string
+          wedding_dates?: Json
         }
         Update: {
           created_at?: string
@@ -53,6 +55,7 @@ export type Database = {
           phone?: string
           services?: string[]
           wedding_date?: string
+          wedding_dates?: Json
         }
         Relationships: []
       }
