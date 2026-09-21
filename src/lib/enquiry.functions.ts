@@ -8,7 +8,15 @@ const schema = z.object({
   partnerName: z.string().trim().max(120).optional().default(""),
   phone: z.string().trim().min(8).max(30),
   email: z.string().trim().email().max(255),
-  weddingDate: z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/),
+  weddingDays: z
+    .array(
+      z.object({
+        date: z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/),
+        event: z.string().trim().max(60).optional().default(""),
+      }),
+    )
+    .min(1)
+    .max(10),
   location: z.enum(["Kerala", "Bangalore", "Dubai", "Other"]),
   otherLocation: z.string().trim().max(120).optional().default(""),
   services: z.array(z.string().trim().max(40)).max(8).default([]),
