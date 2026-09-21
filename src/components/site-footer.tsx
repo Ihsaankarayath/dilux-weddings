@@ -23,9 +23,13 @@ export function SiteFooter() {
       <div className="footer-line" />
       <a
         className="quote-link"
-        href="https://wa.me/917012707814"
-        target="_blank"
-        rel="noreferrer"
+        href="/#booking"
+        onClick={(event) => {
+          const target = document.getElementById("booking");
+          if (!target) return;
+          event.preventDefault();
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+        }}
       >
         Get Quotes
       </a>
