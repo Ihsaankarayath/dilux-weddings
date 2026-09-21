@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { submitEnquiry } from "@/lib/enquiry.functions";
 import laurel from "@/assets/dilux/laurel.webp";
+import { MAX_DAYS, MultiDatePicker, type WeddingDay } from "@/components/multi-date-picker";
 
 const LOCATIONS = ["Kerala", "Bangalore", "Dubai", "Other"] as const;
 const SERVICES = ["Photography", "Wedding Film", "Both", "Pre-wedding", "Other"] as const;
@@ -24,12 +25,12 @@ export function BookingForm() {
     partnerName: "",
     phone: "",
     email: "",
-    weddingDate: "",
     location: "",
     otherLocation: "",
     message: "",
     honeypot: "",
   });
+  const [weddingDays, setWeddingDays] = useState<WeddingDay[]>([]);
   const [services, setServices] = useState<string[]>([]);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -45,12 +46,14 @@ export function BookingForm() {
     if (digits.length < 10) next.phone = "Please add a number with at least 10 digits.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim()))
       next.email = "That email doesn't look quite right.";
-    if (!values.weddingDate) next.weddingDate = "Please choose your wedding date.";
+    if (weddingDays.length === 0) next.weddingDate = "Please select at least one date.";
     else {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-      if (new Date(`${values.weddingDate}T00:00:00`) < today)
-        next.weddingDate = "Please choose a date that hasn't passed.";
+      if (weddingDays.some((day) => new Date(`${day.date}T00:00:00`) < today))
+        next.weddingDate = "Please choose dates that haven't passed.";
+      else if (weddingDays.length > MAX_DAYS)
+        next.weddingDate = `Please choose up to ${MAX_DAYS} days.`;
     }
     if (!values.location) next.location = "Please choose a location.";
     if (values.location === "Other" && !values.otherLocation.trim())
@@ -75,7 +78,10 @@ export function BookingForm() {
           partnerName: values.partnerName,
           phone: values.phone,
           email: values.email,
-          weddingDate: values.weddingDate,
+          weddingDays: weddingDays.map((day) => ({
+            date: day.date,
+            event: (day.event ?? "").trim(),
+          })),
           location: values.location as (typeof LOCATIONS)[number],
           otherLocation: values.otherLocation,
           services,
@@ -127,8 +133,8 @@ export function BookingForm() {
       </div>
 
       <div className="field">
-        <label htmlFor="bf-date">WEDDING DATE</label>
-        <input id="bf-date" type="date" value={values.weddingDate} onChange={set("weddingDate")} />
+        <span className="field-label">WEDDING DATES</span>
+        <MultiDatePicker value={weddingDays} onChange={setWeddingDays} />
         {errors.weddingDate && <span className="field-error">{errors.weddingDate}</span>}
       </div>
 
