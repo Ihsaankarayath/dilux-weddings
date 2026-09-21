@@ -133,8 +133,8 @@ export function BookingForm() {
       </div>
 
       <div className="field">
-        <label htmlFor="bf-date">WEDDING DATE</label>
-        <input id="bf-date" type="date" value={values.weddingDate} onChange={set("weddingDate")} />
+        <span className="field-label">WEDDING DATES</span>
+        <MultiDatePicker value={weddingDays} onChange={setWeddingDays} />
         {errors.weddingDate && <span className="field-error">{errors.weddingDate}</span>}
       </div>
 
