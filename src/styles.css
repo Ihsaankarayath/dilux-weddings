@@ -401,3 +401,44 @@ footer > p { font-size: clamp(2.1rem, 6vw, 3.5rem); margin-top: 9rem; }
 .booking-thanks { max-width: 640px; margin: 4.5rem auto 0; text-align: center; }
 .booking-thanks img { width: 120px; margin: 0 auto 2rem; display: block; }
 .booking-thanks p { font-family: var(--font-display); font-size: clamp(1.5rem, 4.6vw, 2.2rem); line-height: 1.45; color: var(--brown); }
+
+/* ---------- Multi date picker ---------- */
+.datepicker { position: relative; }
+.datepicker-trigger {
+  width: 100%; text-align: left; background: transparent; border: 0; border-bottom: 1px solid var(--gold);
+  color: var(--brown); font-family: var(--font-serif); font-size: 1.05rem; padding: .55rem .2rem .7rem; cursor: pointer;
+}
+.datepicker-trigger[aria-expanded="true"] { border-bottom-color: var(--brown); }
+.calendar {
+  position: absolute; z-index: 40; top: calc(100% + .6rem); left: 0; width: min(360px, 100%);
+  background: var(--cream); border: 1px solid var(--gold); border-radius: 1rem; padding: 1rem .9rem 1.1rem;
+  box-shadow: 0 18px 44px color-mix(in oklab, var(--brown) 18%, transparent);
+}
+.calendar-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .9rem; }
+.calendar-head span { font-family: var(--font-serif); font-size: 1.15rem; color: var(--brown); }
+.calendar-head button {
+  background: transparent; border: 1px solid var(--gold); color: var(--gold); border-radius: 50%;
+  width: 34px; height: 34px; font-size: 1.15rem; line-height: 1; cursor: pointer;
+}
+.calendar-weekdays, .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+.calendar-weekdays { margin-bottom: .4rem; }
+.calendar-weekdays span { text-align: center; color: var(--gold); font-family: var(--font-sans); font-size: .6rem; letter-spacing: .18em; }
+.calendar-grid { gap: 2px; }
+.calendar-empty { height: 44px; }
+.calendar-day {
+  height: 44px; border: 0; background: transparent; border-radius: 50%; cursor: pointer;
+  color: var(--brown); font-family: var(--font-serif); font-size: 1rem; touch-action: none;
+  transition: background .18s ease, color .18s ease;
+}
+.calendar-day:disabled { color: color-mix(in oklab, var(--brown) 28%, var(--cream)); cursor: default; }
+.calendar-day-range { background: color-mix(in oklab, var(--gold) 22%, var(--cream)); }
+.calendar-day-today { box-shadow: inset 0 0 0 1px var(--gold); }
+.calendar-day-on { background: var(--gold); color: var(--cream); }
+.calendar-hint { margin-top: .9rem; color: color-mix(in oklab, var(--brown) 60%, var(--cream)); font-family: var(--font-serif); font-size: .8rem; font-style: italic; line-height: 1.5; }
+.date-chips { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.date-chip { display: inline-flex; align-items: center; gap: .5rem; border: 1px solid var(--gold); border-radius: 999px; padding: .35rem .5rem .35rem .9rem; }
+.date-chip strong { font-family: var(--font-serif); font-weight: 500; font-size: .9rem; color: var(--brown); white-space: nowrap; }
+.date-chip input { width: 5.5rem; border: 0; border-bottom: 1px solid color-mix(in oklab, var(--gold) 55%, var(--cream)); background: transparent; color: var(--brown); font-family: var(--font-serif); font-size: .82rem; padding: 0 .15rem .1rem; }
+.date-chip input:focus { outline: none; border-bottom-color: var(--brown); }
+.date-chip button { background: transparent; border: 0; color: var(--gold); font-size: 1.1rem; line-height: 1; cursor: pointer; padding: 0 .2rem; }
+.date-count { color: var(--gold); font-family: var(--font-sans); font-size: .65rem; letter-spacing: .2em; margin-top: .8rem; text-transform: uppercase; }
