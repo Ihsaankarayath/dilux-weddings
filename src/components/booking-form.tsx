@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { submitEnquiry } from "@/lib/enquiry.functions";
@@ -51,6 +51,26 @@ export function BookingForm() {
   const [services, setServices] = useState<string[]>([]);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [districtOpen, setDistrictOpen] = useState(false);
+  const districtRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!districtOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (districtRef.current && !districtRef.current.contains(e.target as Node)) {
+        setDistrictOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDistrictOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [districtOpen]);
 
   const set = (key: keyof typeof values) => (
     event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
@@ -179,16 +199,55 @@ export function BookingForm() {
       </div>
 
       {values.location === "Kerala" && (
-        <div className="field">
-          <label htmlFor="bf-district">KERALA DISTRICT</label>
-          <select id="bf-district" value={values.district} onChange={set("district")}>
-            <option value="">Select</option>
-            {KERALA_DISTRICTS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
+        <div className="field district-field" ref={districtRef}>
+          <span className="field-label" id="bf-district-label">KERALA DISTRICT</span>
+          <button
+            type="button"
+            className={"district-trigger" + (districtOpen ? " district-trigger-open" : "")}
+            aria-haspopup="listbox"
+            aria-expanded={districtOpen}
+            aria-labelledby="bf-district-label"
+            onClick={() => setDistrictOpen((o) => !o)}
+          >
+            <span className="district-trigger-text">{values.district || "Select"}</span>
+            <span className="district-caret" aria-hidden="true">▾</span>
+          </button>
+          {districtOpen && (
+            <div className="district-panel" role="listbox" aria-labelledby="bf-district-label">
+              <button
+                type="button"
+                className={"district-row" + (values.district === "" ? " district-row-on" : "")}
+                role="option"
+                aria-selected={values.district === ""}
+                onClick={() => {
+                  setValues((p) => ({ ...p, district: "" }));
+                  setDistrictOpen(false);
+                }}
+              >
+                <span>Select</span>
+                {values.district === "" && <span className="district-check" aria-hidden="true">✓</span>}
+              </button>
+              {KERALA_DISTRICTS.map((d) => {
+                const on = values.district === d;
+                return (
+                  <button
+                    type="button"
+                    key={d}
+                    className={"district-row" + (on ? " district-row-on" : "")}
+                    role="option"
+                    aria-selected={on}
+                    onClick={() => {
+                      setValues((p) => ({ ...p, district: d }));
+                      setDistrictOpen(false);
+                    }}
+                  >
+                    <span>{d}</span>
+                    {on && <span className="district-check" aria-hidden="true">✓</span>}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       )}
 
