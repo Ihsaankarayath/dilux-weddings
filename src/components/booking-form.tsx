@@ -7,6 +7,22 @@ import { MAX_DAYS, MultiDatePicker, type WeddingDay } from "@/components/multi-d
 
 const LOCATIONS = ["Kerala", "Bangalore", "Dubai", "Other"] as const;
 const SERVICES = ["Photography", "Wedding Film", "Both", "Pre-wedding", "Other"] as const;
+const KERALA_DISTRICTS = [
+  "Alappuzha",
+  "Ernakulam",
+  "Idukki",
+  "Kannur",
+  "Kasaragod",
+  "Kollam",
+  "Kottayam",
+  "Kozhikode",
+  "Malappuram",
+  "Palakkad",
+  "Pathanamthitta",
+  "Thiruvananthapuram",
+  "Thrissur",
+  "Wayanad",
+] as const;
 
 type Errors = {
   name?: string;
