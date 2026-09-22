@@ -7,6 +7,22 @@ import { MAX_DAYS, MultiDatePicker, type WeddingDay } from "@/components/multi-d
 
 const LOCATIONS = ["Kerala", "Bangalore", "Dubai", "Other"] as const;
 const SERVICES = ["Photography", "Wedding Film", "Both", "Pre-wedding", "Other"] as const;
+const KERALA_DISTRICTS = [
+  "Alappuzha",
+  "Ernakulam",
+  "Idukki",
+  "Kannur",
+  "Kasaragod",
+  "Kollam",
+  "Kottayam",
+  "Kozhikode",
+  "Malappuram",
+  "Palakkad",
+  "Pathanamthitta",
+  "Thiruvananthapuram",
+  "Thrissur",
+  "Wayanad",
+] as const;
 
 type Errors = {
   name?: string;
@@ -26,6 +42,7 @@ export function BookingForm() {
     phone: "",
     email: "",
     location: "",
+    district: "",
     otherLocation: "",
     message: "",
     honeypot: "",
@@ -38,6 +55,16 @@ export function BookingForm() {
   const set = (key: keyof typeof values) => (
     event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
   ) => setValues((prev) => ({ ...prev, [key]: event.target.value }));
+
+  const setLocation = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    const location = event.target.value;
+    setValues((prev) => ({
+      ...prev,
+      location,
+      // Clear the district whenever Kerala is no longer selected.
+      district: location === "Kerala" ? prev.district : "",
+    }));
+  };
 
   function validate() {
     const next: Errors = {};
@@ -140,7 +167,7 @@ export function BookingForm() {
 
       <div className="field">
         <label htmlFor="bf-location">WEDDING LOCATION</label>
-        <select id="bf-location" value={values.location} onChange={set("location")}>
+        <select id="bf-location" value={values.location} onChange={setLocation}>
           <option value="">Select</option>
           {LOCATIONS.map((option) => (
             <option key={option} value={option}>
@@ -150,6 +177,20 @@ export function BookingForm() {
         </select>
         {errors.location && <span className="field-error">{errors.location}</span>}
       </div>
+
+      {values.location === "Kerala" && (
+        <div className="field">
+          <label htmlFor="bf-district">KERALA DISTRICT</label>
+          <select id="bf-district" value={values.district} onChange={set("district")}>
+            <option value="">Select</option>
+            {KERALA_DISTRICTS.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
 
       {values.location === "Other" && (
         <div className="field">
