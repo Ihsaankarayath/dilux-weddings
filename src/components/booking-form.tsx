@@ -56,6 +56,16 @@ export function BookingForm() {
     event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
   ) => setValues((prev) => ({ ...prev, [key]: event.target.value }));
 
+  const setLocation = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    const location = event.target.value;
+    setValues((prev) => ({
+      ...prev,
+      location,
+      // Clear the district whenever Kerala is no longer selected.
+      district: location === "Kerala" ? prev.district : "",
+    }));
+  };
+
   function validate() {
     const next: Errors = {};
     if (!values.name.trim()) next.name = "Please tell us your name.";
