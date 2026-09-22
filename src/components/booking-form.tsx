@@ -42,6 +42,7 @@ export function BookingForm() {
     phone: "",
     email: "",
     location: "",
+    district: "",
     otherLocation: "",
     message: "",
     honeypot: "",
