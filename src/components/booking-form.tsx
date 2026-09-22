@@ -167,7 +167,7 @@ export function BookingForm() {
 
       <div className="field">
         <label htmlFor="bf-location">WEDDING LOCATION</label>
-        <select id="bf-location" value={values.location} onChange={set("location")}>
+        <select id="bf-location" value={values.location} onChange={setLocation}>
           <option value="">Select</option>
           {LOCATIONS.map((option) => (
             <option key={option} value={option}>
@@ -177,6 +177,20 @@ export function BookingForm() {
         </select>
         {errors.location && <span className="field-error">{errors.location}</span>}
       </div>
+
+      {values.location === "Kerala" && (
+        <div className="field">
+          <label htmlFor="bf-district">KERALA DISTRICT</label>
+          <select id="bf-district" value={values.district} onChange={set("district")}>
+            <option value="">Select</option>
+            {KERALA_DISTRICTS.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
 
       {values.location === "Other" && (
         <div className="field">
