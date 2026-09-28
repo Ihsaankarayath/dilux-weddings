@@ -1,0 +1,1 @@
+ALTER TABLE public.enquiries ADD COLUMN IF NOT EXISTS venue_name text, ADD COLUMN IF NOT EXISTS venue_lat double precision, ADD COLUMN IF NOT EXISTS venue_lng double precision, ADD COLUMN IF NOT EXISTS venue_map_link text;
