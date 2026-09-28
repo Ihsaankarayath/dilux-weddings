@@ -21,6 +21,16 @@ const schema = z.object({
   otherLocation: z.string().trim().max(120).optional().default(""),
   services: z.array(z.string().trim().max(40)).max(8).default([]),
   message: z.string().trim().max(2000).optional().default(""),
+  venueName: z.string().trim().max(200).optional().default(""),
+  venueLat: z.number().min(-90).max(90).nullable().optional().default(null),
+  venueLng: z.number().min(-180).max(180).nullable().optional().default(null),
+  venueLink: z
+    .string()
+    .trim()
+    .max(500)
+    .refine((v) => v === "" || /^https:\/\//i.test(v), "Invalid link")
+    .optional()
+    .default(""),
   honeypot: z.string().max(0).optional().default(""),
 });
 
@@ -93,6 +103,13 @@ export const submitEnquiry = createServerFn({ method: "POST" })
       .map((day) => (day.event ? `${pretty(day.date)} (${day.event})` : pretty(day.date)))
       .join(", ");
 
+    const hasCoords = data.venueLat != null && data.venueLng != null;
+    const venueLink = data.venueLink
+      ? data.venueLink
+      : hasCoords
+        ? `https://www.google.com/maps?q=${data.venueLat},${data.venueLng}`
+        : "";
+
     const { error } = await supabase.from("enquiries").insert({
       name: data.name,
       partner_name: data.partnerName || null,
@@ -104,6 +121,10 @@ export const submitEnquiry = createServerFn({ method: "POST" })
       other_location: data.otherLocation || null,
       services: data.services,
       message: data.message || null,
+      venue_name: data.venueName || null,
+      venue_lat: data.venueLink ? null : hasCoords ? data.venueLat : null,
+      venue_lng: data.venueLink ? null : hasCoords ? data.venueLng : null,
+      venue_map_link: venueLink || null,
     });
     if (error) {
       console.error("Enquiry insert failed", error);
@@ -117,6 +138,7 @@ export const submitEnquiry = createServerFn({ method: "POST" })
       ["Email", data.email],
       ["Wedding dates", dateList],
       ["Wedding location", place],
+      ["Venue location", "__VENUE__"],
       ["Needs", data.services.length ? data.services.join(", ") : "—"],
       ["About their day", data.message || "—"],
     ];
@@ -130,7 +152,13 @@ export const submitEnquiry = createServerFn({ method: "POST" })
       html: `<h2 style="font-family:Georgia,serif">New enquiry</h2><table cellpadding="6" style="font-family:Georgia,serif;font-size:15px">${rows
         .map(
           ([label, value]) =>
-            `<tr><td style="color:#8a7a52"><strong>${esc(label)}</strong></td><td>${esc(value)}</td></tr>`,
+            `<tr><td style="color:#8a7a52"><strong>${esc(label)}</strong></td><td>${
+              value === "__VENUE__"
+                ? venueLink
+                  ? `<a href="${esc(venueLink).replace(/"/g, "&quot;")}" style="color:#B8963E">${esc(data.venueName || venueLink)}</a>`
+                  : "Not provided"
+                : esc(value)
+            }</td></tr>`,
         )
         .join("")}</table>`,
     });

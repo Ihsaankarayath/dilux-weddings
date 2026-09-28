@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { submitEnquiry } from "@/lib/enquiry.functions";
 import laurel from "@/assets/dilux/laurel.webp";
+import { VenueField, type Venue } from "@/components/venue-field";
 import { MAX_DAYS, MultiDatePicker, type WeddingDay } from "@/components/multi-date-picker";
 
 const LOCATIONS = ["Kerala", "Bangalore", "Dubai", "Other"] as const;
@@ -48,6 +49,7 @@ export function BookingForm() {
     honeypot: "",
   });
   const [weddingDays, setWeddingDays] = useState<WeddingDay[]>([]);
+  const [venue, setVenue] = useState<Venue>({ name: "", lat: null, lng: null, link: "" });
   const [services, setServices] = useState<string[]>([]);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -132,6 +134,10 @@ export function BookingForm() {
           location: values.location as (typeof LOCATIONS)[number],
           otherLocation: values.otherLocation,
           services,
+          venueName: venue.name,
+          venueLat: venue.lat,
+          venueLng: venue.lng,
+          venueLink: venue.link,
           message: values.message,
           honeypot: "",
         },
@@ -258,6 +264,8 @@ export function BookingForm() {
           {errors.otherLocation && <span className="field-error">{errors.otherLocation}</span>}
         </div>
       )}
+
+      <VenueField value={venue} onChange={setVenue} />
 
       <div className="field">
         <span className="field-label">WHAT DO YOU NEED?</span>
