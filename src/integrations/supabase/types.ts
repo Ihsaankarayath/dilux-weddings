@@ -26,6 +26,10 @@ export type Database = {
           partner_name: string | null
           phone: string
           services: string[]
+          venue_lat: number | null
+          venue_lng: number | null
+          venue_map_link: string | null
+          venue_name: string | null
           wedding_date: string
           wedding_dates: Json
         }
@@ -40,6 +44,10 @@ export type Database = {
           partner_name?: string | null
           phone: string
           services?: string[]
+          venue_lat?: number | null
+          venue_lng?: number | null
+          venue_map_link?: string | null
+          venue_name?: string | null
           wedding_date: string
           wedding_dates?: Json
         }
@@ -54,6 +62,10 @@ export type Database = {
           partner_name?: string | null
           phone?: string
           services?: string[]
+          venue_lat?: number | null
+          venue_lng?: number | null
+          venue_map_link?: string | null
+          venue_name?: string | null
           wedding_date?: string
           wedding_dates?: Json
         }
