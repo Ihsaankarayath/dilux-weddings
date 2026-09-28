@@ -475,3 +475,12 @@ footer > p { font-size: clamp(2.1rem, 6vw, 3.5rem); margin-top: 9rem; }
 .district-row:hover { background: color-mix(in oklab, var(--gold) 18%, var(--brown)); }
 .district-row-on { background: color-mix(in oklab, var(--gold) 12%, var(--brown)); }
 .district-check { color: var(--gold); }
+
+/* ---------- Venue search ---------- */
+.venue-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.venue-note { cursor: default; font-size: .92rem; color: color-mix(in oklab, var(--cream) 80%, var(--brown)); }
+.venue-note:hover { background: transparent; }
+.venue-switch {
+  align-self: flex-start; background: transparent; border: 0; padding: 0; margin-top: .6rem; cursor: pointer;
+  color: var(--gold); font-family: var(--font-serif); font-size: .85rem; text-decoration: underline; text-underline-offset: 3px;
+}
