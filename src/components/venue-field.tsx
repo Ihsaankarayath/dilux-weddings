@@ -111,6 +111,7 @@ export function VenueField({ value, onChange }: { value: Venue; onChange: (v: Ve
   return (
     <div className="field district-field" ref={wrapRef}>
       <label htmlFor="bf-venue">VENUE LOCATION (GOOGLE MAPS)</label>
+      <div style={{ position: "relative" }}>
       <input
         id="bf-venue"
         value={query}
@@ -161,6 +162,7 @@ export function VenueField({ value, onChange }: { value: Venue; onChange: (v: Ve
             ))}
         </div>
       )}
+      </div>
       <button type="button" className="venue-switch" onClick={() => switchMode("link")}>
         Or paste a Google Maps link instead
       </button>
