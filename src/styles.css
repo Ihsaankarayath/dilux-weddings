@@ -443,16 +443,8 @@ footer > p { font-size: clamp(2.1rem, 6vw, 3.5rem); margin-top: 9rem; }
 .date-chip button { background: transparent; border: 0; color: var(--gold); font-size: 1.1rem; line-height: 1; cursor: pointer; padding: 0 .2rem; }
 .date-count { color: var(--gold); font-family: var(--font-sans); font-size: .65rem; letter-spacing: .2em; margin-top: .8rem; text-transform: uppercase; }
 
-/* ---------- Kerala district dropdown (custom, 5 visible rows) ---------- */
+/* ---------- Suggestion dropdown (shared, 5 visible rows) ---------- */
 .district-field { position: relative; --district-row-h: 44px; }
-.district-trigger {
-  width: 100%; display: flex; align-items: center; justify-content: space-between; text-align: left;
-  background: transparent; border: 0; border-bottom: 1px solid var(--gold); border-radius: 0;
-  color: var(--brown); font-family: var(--font-serif); font-size: 1.05rem;
-  padding: .55rem 0; cursor: pointer; transition: border-color .25s ease;
-}
-.district-trigger-open { border-bottom-color: var(--brown); }
-.district-caret { color: var(--gold); font-size: .8rem; }
 .district-panel {
   position: absolute; z-index: 40; top: calc(100% + .4rem); left: 0; right: 0;
   background: var(--brown); border-radius: .75rem; overflow-y: auto;
