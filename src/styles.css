@@ -335,7 +335,7 @@ footer > p { font-size: clamp(2.1rem, 6vw, 3.5rem); margin-top: clamp(5rem, 14vw
 .locations { color: var(--gold); font-size: 1.35rem; margin-top: 3rem; }
 .legal { margin-top: clamp(5rem, 15vw, 10rem); font-size: 1.2rem; line-height: 2.2; }
 .whatsapp { position: fixed; z-index: 60; right: 1.25rem; bottom: 1.25rem; width: 62px; height: 62px; border-radius: 50%; background: var(--whatsapp); color: var(--cream-soft); display: grid; place-items: center; box-shadow: 0 8px 28px color-mix(in oklab, var(--brown) 30%, transparent); }
-.whatsapp svg { width: 35px; fill: currentColor; }
+.whatsapp svg { width: 35px; height: 35px; display: block; fill: currentColor; }
 
 @media (min-width: 900px) {
   .hero { height: min(100svh, 1200px); }
