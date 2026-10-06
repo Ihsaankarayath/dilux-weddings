@@ -263,6 +263,33 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .play-icon { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%,-50%); border: 2px solid var(--cream-soft); border-radius: 50%; width: 60px; height: 60px; display: grid; place-items: center; color: var(--cream-soft); }
 .play-icon svg { width: 25px; }
 .play-card small { position: absolute; bottom: 1rem; left: 50%; color: var(--cream-soft); }
+/* Soft bottom fade: image block melts into the next section's colour (no hard edge) */
+.hero::before,
+.play-card-fade::before {
+  --fade-to: var(--cream);
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--fade-to) 0%, transparent) 0%,
+    color-mix(in srgb, var(--fade-to) 0.4%, transparent) 10%,
+    color-mix(in srgb, var(--fade-to) 3.3%, transparent) 18%,
+    color-mix(in srgb, var(--fade-to) 10.4%, transparent) 26%,
+    color-mix(in srgb, var(--fade-to) 25.9%, transparent) 36%,
+    color-mix(in srgb, var(--fade-to) 50%, transparent) 46%,
+    color-mix(in srgb, var(--fade-to) 74.1%, transparent) 56%,
+    color-mix(in srgb, var(--fade-to) 89.6%, transparent) 68%,
+    color-mix(in srgb, var(--fade-to) 96.7%, transparent) 82%,
+    color-mix(in srgb, var(--fade-to) 99.6%, transparent) 92%,
+    var(--fade-to) 100%
+  );
+}
+.hero::before { height: clamp(240px, 22%, 480px); }
+.play-card-fade::before { --fade-to: var(--brown); height: clamp(90px, 24%, 300px); }
 .films h2 { font-family: var(--font-display); font-size: clamp(3rem, 9vw, 5rem); line-height: 1.04; font-weight: 400; margin: 2.5rem 0 2rem; }
 .films h2 em { font-family: var(--font-serif); color: var(--gold); font-weight: 400; }
 .films .content-shell > p:not(.film-label) { font-family: var(--font-sans); font-size: clamp(1.2rem, 3.4vw, 1.75rem); line-height: 1.35; margin-bottom: 7rem; }
