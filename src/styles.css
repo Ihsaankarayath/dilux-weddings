@@ -170,10 +170,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .brand-mark-pale { color: var(--ghost); }
 .hero { height: 100svh; min-height: 650px; position: relative; background: var(--brown); overflow: hidden; }
 .hero > img { width: 100%; height: 100%; object-fit: cover; object-position: center; filter: grayscale(1); }
-.hero-logo { position: absolute; top: 7.4%; left: 50%; transform: translateX(-50%); }
+.hero-logo { position: absolute; z-index: 2; top: 7.4%; left: 50%; transform: translateX(-50%); }
 .hero-logo .brand-mark { font-size: min(clamp(6rem, 26vw, 13rem), 34svh); }
 .hero-logo small { position: absolute; left: 15%; top: 45%; color: var(--cream-soft); font-size: clamp(.28rem, 1.1vw, .55rem); white-space: nowrap; }
-.hero-corner { position: absolute; right: -1.1rem; bottom: 1.7rem; }
+.hero-corner { position: absolute; z-index: 2; right: -1.1rem; bottom: 1.7rem; }
 .hero-corner .brand-mark { color: var(--brown); font-size: 4.8rem; }
 .menu-trigger, .menu-close { position: absolute; z-index: 40; color: var(--cream); width: 54px; height: 54px; display: grid; place-items: center; }
 .menu-trigger { top: 5.5%; left: 5%; }
@@ -288,7 +288,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
     var(--fade-to) 100%
   );
 }
-.hero::before { height: clamp(240px, 22%, 480px); }
+.hero::before { z-index: 1; height: clamp(240px, 22%, 480px); }
 .play-card-fade::before { --fade-to: var(--brown); height: clamp(90px, 24%, 300px); }
 .films h2 { font-family: var(--font-display); font-size: clamp(3rem, 9vw, 5rem); line-height: 1.04; font-weight: 400; margin: 2.5rem 0 2rem; }
 .films h2 em { font-family: var(--font-serif); color: var(--gold); font-weight: 400; }
