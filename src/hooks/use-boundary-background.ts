@@ -45,7 +45,7 @@ export function useBoundaryBackground() {
       // Favor the majority continuously, rather than snapping at the halfway point.
       const progress = share * share * (3 - 2 * share);
       const color = `color-mix(in oklab, var(${zone.fromColor}) ${(1 - progress) * 100}%, var(${zone.toColor}))`;
-      main.dataset.backgroundZone = zone.id;
+      main.dataset["backgroundZone"] = zone.id;
       main.style.setProperty("--boundary-background", color);
       document.body.style.setProperty("--boundary-background", color);
     };
