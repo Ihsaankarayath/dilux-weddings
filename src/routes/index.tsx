@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Menu, Play, X } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
 import { BookingForm } from "@/components/booking-form";
+import { useBoundaryBackground } from "@/hooks/use-boundary-background";
 
 import hero from "@/assets/dilux/hero.webp";
 import introCouple from "@/assets/dilux/intro-couple.webp";
@@ -122,6 +123,7 @@ function WhatsApp() {
 }
 
 function DiluxPage() {
+  useBoundaryBackground();
   useEffect(() => { const observer = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting && e.target.classList.add("is-visible")), { threshold: .08 }); document.querySelectorAll(".reveal").forEach(el => observer.observe(el)); return () => observer.disconnect(); }, []);
   return <main><Hero/><Intro/><Statement/><Weddings/><Films/><QuoteSection/><Testimonials/><Contact/><SiteFooter/><WhatsApp/></main>;
 }
