@@ -96,13 +96,13 @@ function Weddings() {
   return <section id="weddings" className="weddings reveal"><div className="content-shell"><h2>Our <em>real</em><br/>weddings</h2><div className="light-line"/>{weddings.map((w, index) => <article className="wedding-card" key={w.title}><p className="wedding-label">{w.label}</p><div className="wedding-image"><img src={w.image} alt={w.title} loading="lazy"/>{w.mark && <Mark />}</div><h3>{w.title}</h3><p className="wedding-place">{w.place}<br/><span>{w.year}</span></p>{index === 1 && <div className="ghost-mark"><Mark /></div>}</article>)}</div></section>;
 }
 
-function PlayCard({ image, alt, onPlay, fade = false }: { image: string; alt: string; onPlay: () => void; fade?: boolean }) {
-  return <button className={`play-card ${fade ? "play-card-fade" : ""}`} onClick={onPlay} aria-label={`Play ${alt}`}><img src={image} alt={alt} loading="lazy"/><span className="play-icon"><Play fill="currentColor"/></span><small>DLx</small></button>;
+function PlayCard({ image, alt, onPlay }: { image: string; alt: string; onPlay: () => void }) {
+  return <button className="play-card" onClick={onPlay} aria-label={`Play ${alt}`}><img src={image} alt={alt} loading="lazy"/><span className="play-icon"><Play fill="currentColor"/></span><small>DLx</small></button>;
 }
 
 function Films() {
   const [video, setVideo] = useState(false);
-  return <section id="films" className="films reveal"><div className="content-shell"><p className="film-label">WEDDING FILMS</p><PlayCard image={filmCeremony} alt="outdoor wedding ceremony film" onPlay={() => setVideo(true)}/><h2>Every <em>wedding</em><br/>has a soul.</h2><p>Films that feel. Stills that speak.<br/>Crafted with cinematic<br/>Emotion and timeless beauty.</p><PlayCard image={filmFamily} alt="family wedding celebration film" fade onPlay={() => setVideo(true)}/><h2>Cinematic stories<br/>heartfelt emotion.</h2><p>Where intimate love stories<br/>are directed into timeless cinematic legacies.</p></div>{video && <div className="video-modal" role="dialog" aria-modal="true" aria-label="Wedding film"><button onClick={() => setVideo(false)} aria-label="Close video"><X/></button><div><p>Wedding film</p><a href="https://www.youtube.com/" target="_blank" rel="noreferrer">Watch on YouTube</a></div></div>}</section>;
+  return <section id="films" className="films reveal"><div className="content-shell"><p className="film-label">WEDDING FILMS</p><PlayCard image={filmCeremony} alt="outdoor wedding ceremony film" onPlay={() => setVideo(true)}/><h2>Every <em>wedding</em><br/>has a soul.</h2><p>Films that feel. Stills that speak.<br/>Crafted with cinematic<br/>Emotion and timeless beauty.</p><PlayCard image={filmFamily} alt="family wedding celebration film" onPlay={() => setVideo(true)}/><h2>Cinematic stories<br/>heartfelt emotion.</h2><p>Where intimate love stories<br/>are directed into timeless cinematic legacies.</p></div>{video && <div className="video-modal" role="dialog" aria-modal="true" aria-label="Wedding film"><button onClick={() => setVideo(false)} aria-label="Close video"><X/></button><div><p>Wedding film</p><a href="https://www.youtube.com/" target="_blank" rel="noreferrer">Watch on YouTube</a></div></div>}</section>;
 }
 
 function QuoteSection() {
