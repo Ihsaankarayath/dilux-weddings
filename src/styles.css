@@ -264,7 +264,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .play-icon svg { width: 25px; }
 .play-card small { position: absolute; bottom: 1rem; left: 50%; color: var(--cream-soft); }
 /* Soft bottom fade: image block melts into the next section's colour (no hard edge) */
-.hero::before,
 .play-card-fade::before {
   --fade-to: var(--cream);
   content: "";
@@ -288,7 +287,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
     var(--fade-to) 100%
   );
 }
-.hero::before { z-index: 1; height: clamp(240px, 22%, 480px); }
 .play-card-fade::before { --fade-to: var(--brown); height: clamp(90px, 24%, 300px); }
 .films h2 { font-family: var(--font-display); font-size: clamp(3rem, 9vw, 5rem); line-height: 1.04; font-weight: 400; margin: 2.5rem 0 2rem; }
 .films h2 em { font-family: var(--font-serif); color: var(--gold); font-weight: 400; }
