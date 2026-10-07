@@ -204,37 +204,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
   position: relative;
   isolation: isolate;
   padding: 7rem 6% 0;
-  background: linear-gradient(
-    to bottom,
-    var(--cream) 0,
-    var(--cream) calc(100% - 380px),
-    color-mix(in oklab, var(--cream) 99.6%, var(--taupe)) calc(100% - 357px),
-    color-mix(in oklab, var(--cream) 96.7%, var(--taupe)) calc(100% - 334px),
-    color-mix(in oklab, var(--cream) 89.6%, var(--taupe)) calc(100% - 288px),
-    color-mix(in oklab, var(--cream) 74.1%, var(--taupe)) calc(100% - 235px),
-    color-mix(in oklab, var(--cream) 50%, var(--taupe)) calc(100% - 190px),
-    color-mix(in oklab, var(--taupe) 74.1%, var(--cream)) calc(100% - 145px),
-    color-mix(in oklab, var(--taupe) 89.6%, var(--cream)) calc(100% - 92px),
-    color-mix(in oklab, var(--taupe) 96.7%, var(--cream)) calc(100% - 46px),
-    color-mix(in oklab, var(--taupe) 99.6%, var(--cream)) calc(100% - 23px),
-    var(--taupe) 100%
-  );
+  background: var(--cream);
 }
-.statement::after,
-.quote-section::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  left: 0;
-  right: 0;
-  height: 380px;
-  pointer-events: none;
-  opacity: .025;
-  background-color: var(--brown);
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  mask-size: 180px 180px;
-}
-.statement::after { bottom: 0; }
 .statement > .content-shell,
 .quote-section > .quote-wrap { position: relative; z-index: 1; }
 .statement h2 { font-family: var(--font-display); font-size: clamp(2.2rem, 6.7vw, 3.65rem); line-height: 1.12; font-weight: 400; }
@@ -300,24 +271,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
   isolation: isolate;
   min-height: 900px;
   margin-top: -1px;
-  background: linear-gradient(
-    to bottom,
-    var(--brown) 0,
-    color-mix(in oklab, var(--brown) 99.6%, var(--cream)) 23px,
-    color-mix(in oklab, var(--brown) 96.7%, var(--cream)) 46px,
-    color-mix(in oklab, var(--brown) 89.6%, var(--cream)) 92px,
-    color-mix(in oklab, var(--brown) 74.1%, var(--cream)) 145px,
-    color-mix(in oklab, var(--brown) 50%, var(--cream)) 190px,
-    color-mix(in oklab, var(--cream) 74.1%, var(--brown)) 235px,
-    color-mix(in oklab, var(--cream) 89.6%, var(--brown)) 288px,
-    color-mix(in oklab, var(--cream) 96.7%, var(--brown)) 334px,
-    color-mix(in oklab, var(--cream) 99.6%, var(--brown)) 357px,
-    var(--cream) 380px,
-    var(--cream) 100%
-  );
+  background: var(--cream);
   padding: 24rem 5% 7rem;
 }
-.quote-section::after { top: 0; }
+/* Only the active boundary pair shares this uniform, scroll-driven color. */
+body { background-color: var(--boundary-background, var(--color-background)); }
+main[data-background-zone="1"] > :is(.statement, .weddings),
+main[data-background-zone="2"] > :is(.weddings, .films),
+main[data-background-zone="3"] > :is(.films, .quote-section) {
+  background: var(--boundary-background);
+}
 .quote-wrap { position: relative; max-width: 760px; margin: auto; text-align: center; }
 .quote-mark { position: absolute; left: 0; top: -7rem; color: var(--ghost); font-size: clamp(11rem, 40vw, 18rem); line-height: 1; }
 .portrait { width: 170px; height: 170px; object-fit: cover; border: 2px solid var(--gold); border-radius: 50%; position: relative; z-index: 2; margin: auto; }

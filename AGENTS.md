@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep homepage boundary-color tracking in a lifecycle-cleaned hook with cached geometry and passive, frame-coalesced scrolling; only the active adjacent pair shares its solid background to avoid layout work and unrelated transitions.

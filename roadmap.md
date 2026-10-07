@@ -1,0 +1,2 @@
+- [x] Add majority-coverage background behavior only at the three requested boundaries.
+- [ ] Verify slow and fast scrolling on phone and desktop and clean preview build.
