@@ -1,5 +1,5 @@
 - [x] Add majority-coverage background behavior only at the three requested boundaries.
 - [x] Verify slow and fast scrolling on phone and desktop and clean preview build.
-- [ ] Convert only testimonials to fixed-height independent measured loops, preserving card designs.
-- [ ] Include moderate constant motion, hover/touch pausing and reduced-motion support.
-- [ ] Verify seamless looping and unchanged surrounding layout on phone and desktop; check build.
+- [x] Convert only testimonials to fixed-height independent measured loops, preserving card designs.
+- [x] Include moderate constant motion, hover/touch pausing and reduced-motion support.
+- [x] Verify seamless looping and unchanged surrounding layout on phone and desktop; check build.
