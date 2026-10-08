@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Menu, Play, X } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
 import { BookingForm } from "@/components/booking-form";
+import { TestimonialMarquee } from "@/components/testimonial-marquee";
 import { useBoundaryBackground } from "@/hooks/use-boundary-background";
 
 import hero from "@/assets/dilux/hero.webp";
@@ -110,7 +111,7 @@ function QuoteSection() {
 }
 
 function Testimonials() {
-  return <section id="testimonials" className="testimonials section-cream reveal"><div className="content-shell"><div className="testimonial-heading"><h2>CLIENT<br/>TESTIM<span><Rings/></span>NIALS</h2><div className="gold-line"/><p className="eyebrow">Nice Things People Said About Us.</p><div className="ghost-mark"><Mark /></div></div><div className="testimonial-list">{testimonials.map(t => <article key={t.name} className="testimonial-card"><img src={t.image} alt={t.name} loading="lazy"/><p>{t.text}</p><h3>{t.name}</h3><small>{t.place}</small><div className="stars" aria-label="5 out of 5 stars">★★★★★</div><div className="card-rings" aria-hidden="true"/></article>)}</div></div></section>;
+  return <section id="testimonials" className="testimonials section-cream reveal"><div className="content-shell"><div className="testimonial-heading"><h2>CLIENT<br/>TESTIM<span><Rings/></span>NIALS</h2><div className="gold-line"/><p className="eyebrow">Nice Things People Said About Us.</p><div className="ghost-mark"><Mark /></div></div><TestimonialMarquee entries={testimonials}/></div></section>;
 }
 
 function Contact() {

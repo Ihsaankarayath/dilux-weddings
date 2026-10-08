@@ -272,7 +272,11 @@ main[data-background-zone="3"] > :is(.films, .quote-section) {
 .rings i:nth-child(2) { width: 76%; height: 76%; }.rings i:nth-child(3) { width: 51%; height: 51%; }.rings i:nth-child(4) { width: 25%; height: 25%; }
 .testimonial-heading .ghost-mark { position: absolute; right: -7%; bottom: -3rem; opacity: .08; }
 .testimonial-heading .ghost-mark .brand-mark { color: var(--brown); font-size: clamp(6.5rem, 24vw, 10rem); }
-.testimonial-list { margin-top: 3rem; display: grid; gap: 3.5rem; }
+.testimonial-list { --testimonial-gap: 3.5rem; margin-top: 3rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; height: 42rem; }
+.testimonial-marquee-column { height: 100%; min-width: 0; overflow: hidden; border-radius: 2rem; position: relative; }
+.testimonial-marquee-column:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+.testimonial-marquee-track { will-change: transform; }
+.testimonial-marquee-cycle { display: grid; gap: var(--testimonial-gap); padding-bottom: var(--testimonial-gap); }
 .testimonial-card { background: var(--taupe); border-radius: 2rem; padding: 3.5rem 6% 3rem; min-height: 440px; position: relative; overflow: hidden; }
 .testimonial-card > img { width: 78px; height: 78px; object-fit: cover; border-radius: 50%; border: 2px solid var(--brown); }
 .testimonial-card > p { margin: 2.5rem 0 2rem; font-size: clamp(1.1rem, 2.8vw, 1.45rem); line-height: 1.43; position: relative; z-index: 1; }
@@ -305,11 +309,16 @@ footer > p { font-size: clamp(2.1rem, 6vw, 3.5rem); margin-top: clamp(5rem, 14vw
   .intro h1 { padding-inline: 0; }.intro-images { min-height: 650px; }.intro-images > img { margin-left: 0; }.intro-right { right: 0; }
   .intro-copy { padding-inline: 0; }.intro-bride { width: 64%; height: clamp(590px, 60vw, 720px); margin-left: 36%; }
   .statement { padding-inline: 0; }.weddings, .films, .testimonials { padding-inline: 0; }
-  .testimonial-list { grid-template-columns: repeat(2, 1fr); align-items: start; }.testimonial-card { min-height: 650px; }
+  .testimonial-list { gap: 3.5rem; height: 54rem; }.testimonial-card { min-height: 650px; }
   .contact { padding-block: 10rem; }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; }.reveal { opacity: 1; transform: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-marquee-column { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--gold) var(--cream); }
+  .testimonial-marquee-track { transform: none; will-change: auto; }
+  .testimonial-marquee-cycle[aria-hidden="true"] { display: none; }
+}
 
 /* ---------- Legal / policy pages ---------- */
 .legal-page { background: var(--cream); color: var(--brown); }

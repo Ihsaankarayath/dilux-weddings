@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep homepage boundary-color tracking in a lifecycle-cleaned hook with cached geometry and passive, frame-coalesced scrolling; only the active adjacent pair shares its solid background to avoid layout work and unrelated transitions.
+- Keep testimonial animation isolated in its own component and lifecycle-cleaned hook; measure complete repeated groups with ResizeObserver and wrap pixel offsets so unequal cards loop seamlessly without changing data or surrounding sections.
