@@ -272,7 +272,7 @@ main[data-background-zone="3"] > :is(.films, .quote-section) {
 .rings i:nth-child(2) { width: 76%; height: 76%; }.rings i:nth-child(3) { width: 51%; height: 51%; }.rings i:nth-child(4) { width: 25%; height: 25%; }
 .testimonial-heading .ghost-mark { position: absolute; right: -7%; bottom: -3rem; opacity: .08; }
 .testimonial-heading .ghost-mark .brand-mark { color: var(--brown); font-size: clamp(6.5rem, 24vw, 10rem); }
-.testimonial-list { --testimonial-gap: 3.5rem; margin-top: 3rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; height: 42rem; }
+.testimonial-list { --testimonial-gap: 3.5rem; width: min(125%, calc(100vw - 2rem)); position: relative; left: 50%; transform: translateX(-50%); margin-top: 3rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; height: 42rem; }
 .testimonial-marquee-column { height: 100%; min-width: 0; overflow: hidden; border-radius: 2rem; position: relative; }
 .testimonial-marquee-column:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
 .testimonial-marquee-track { will-change: transform; }

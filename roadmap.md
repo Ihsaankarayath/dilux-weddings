@@ -3,3 +3,5 @@
 - [x] Convert only testimonials to fixed-height independent measured loops, preserving card designs.
 - [x] Include moderate constant motion, hover/touch pausing and reduced-motion support.
 - [x] Verify seamless looping and unchanged surrounding layout on phone and desktop; check build.
+- [x] Match testimonial columns at one pixel-per-second speed; widen the centered block by 25% where screen space permits, preserving mobile gutters.
+- [x] Verify unequal-height columns, phone/desktop appearance, and clean preview build.
