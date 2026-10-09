@@ -288,7 +288,7 @@ main[data-background-zone="3"] > :is(.films, .quote-section) {
 
 /* Phone-only testimonials: single larger column, shorter scroll area. */
 @media (max-width: 599px) {
-  .testimonial-list { grid-template-columns: 1fr; height: 34.5rem; }
+  .testimonial-list { grid-template-columns: 1fr; height: 65rem; }
   .testimonial-marquee-column:nth-child(2) { display: none; }
   .testimonial-card { min-height: 0; border-radius: 3rem; padding: 4.6rem 8% 4rem; }
   .testimonial-card > img { width: 130px; height: 130px; border-width: 3px; }
