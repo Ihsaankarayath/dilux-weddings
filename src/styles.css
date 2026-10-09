@@ -285,6 +285,20 @@ main[data-background-zone="3"] > :is(.films, .quote-section) {
 .stars { color: var(--gold); letter-spacing: .08em; font-size: 1.35rem; margin-top: .65rem; }
 .card-rings { position: absolute; width: 210px; height: 210px; border: 2px solid var(--gold); border-radius: 50%; right: -105px; bottom: -110px; }
 .card-rings::after { content: ""; position: absolute; inset: 9px; border: 2px solid var(--gold); border-radius: 50%; }
+
+/* Phone-only testimonials: single larger column, shorter scroll area. */
+@media (max-width: 599px) {
+  .testimonial-list { grid-template-columns: 1fr; height: 34.5rem; }
+  .testimonial-marquee-column:nth-child(2) { display: none; }
+  .testimonial-card { min-height: 26.5rem; border-radius: 3rem; padding: 5.8rem 9% 5rem; }
+  .testimonial-card > img { width: 130px; height: 130px; border-width: 3px; }
+  .testimonial-card > p { margin: 4rem 0 3.2rem; font-size: 1.85rem; line-height: 1.45; }
+  .testimonial-card h3 { font-size: 2.85rem; }
+  .testimonial-card small { font-size: 1rem; margin-top: .8rem; }
+  .stars { font-size: 2.2rem; margin-top: 1.1rem; }
+  .card-rings { width: 340px; height: 340px; right: -170px; bottom: -175px; }
+  .card-rings::after { inset: 14px; }
+}
 .contact { padding: 8rem 5% 7rem; text-align: center; }
 .contact h2 { white-space: nowrap; }
 .contact .gold-line { width: 80%; margin: 7rem auto 0; }
