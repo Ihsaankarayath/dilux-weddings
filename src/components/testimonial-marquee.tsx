@@ -1,4 +1,5 @@
 import { useTestimonialMarquee } from "@/hooks/use-testimonial-marquee";
+import { TESTIMONIAL_SPEED_PX_PER_SECOND } from "@/lib/testimonial-motion";
 
 type Testimonial = { image: string; text: string; name: string; place: string };
 
@@ -7,7 +8,7 @@ function TestimonialCard({ testimonial: t }: { testimonial: Testimonial }) {
 }
 
 function Column({ entries, index }: { entries: Testimonial[]; index: number }) {
-  const { viewportRef, trackRef, cycleRef, copies } = useTestimonialMarquee(28 + index * 4, JSON.stringify(entries));
+  const { viewportRef, trackRef, cycleRef, copies } = useTestimonialMarquee(TESTIMONIAL_SPEED_PX_PER_SECOND, JSON.stringify(entries));
   return <div ref={viewportRef} className="testimonial-marquee-column" tabIndex={0} role="region" aria-label={`Client testimonials, column ${index + 1}`}>
     <div ref={trackRef} className="testimonial-marquee-track">
       {Array.from({ length: copies }, (_, copy) => <div key={copy} ref={copy === 0 ? cycleRef : undefined} className="testimonial-marquee-cycle" aria-hidden={copy > 0 ? true : undefined}>
