@@ -472,3 +472,41 @@ footer > p { font-size: clamp(2.1rem, 6vw, 3.5rem); margin-top: clamp(5rem, 14vw
 
 img, video, iframe { max-width: 100%; }
 @media (max-height: 500px) and (orientation: landscape) { .hero { min-height: 420px; } .menu-panel nav { gap: .4rem; } .menu-panel nav button { font-size: 1.6rem; } }
+
+/* Phone-only: ~30% tighter vertical rhythm, uncovered signature, single-line testimonial heading. */
+@media (max-width: 599px) {
+  .intro { padding-top: 2.45rem; }
+  .intro-copy { padding-top: 1.4rem; padding-bottom: 2.25rem; }
+  .gold-line, .footer-line { margin-block: 1.25rem; }
+  .statement { padding-top: 4.9rem; }
+  .statement .eyebrow { margin-top: 1.95rem; }
+  .laurel { margin-top: clamp(2.8rem, 8.4vw, 4.9rem); padding-bottom: clamp(5.6rem, 15.4vw, 9.1rem); }
+  .weddings { padding-top: 3.5rem; padding-bottom: 5.6rem; }
+  .light-line { margin-block: 2.8rem; }
+  .wedding-card { margin-bottom: 4.9rem; }
+  .wedding-label { margin-bottom: 1rem; }
+  .wedding-card h3 { margin-block: 1.75rem; }
+  .films { padding-block: 3.5rem; }
+  .film-label { margin-bottom: 2.1rem; }
+  .films h2 { margin: 1.75rem 0 1.4rem; }
+  .films .content-shell > p:not(.film-label) { margin-bottom: 4.9rem; }
+  .quote-section { min-height: 0; padding-top: 10.5rem; padding-bottom: 4.9rem; }
+  .quote-wrap { display: flex; flex-direction: column; align-items: center; }
+  .portrait { order: -2; width: clamp(120px, 36vw, 150px); height: clamp(120px, 36vw, 150px); }
+  .signature { order: -1; position: relative; left: auto; top: auto; width: min(70%, 18rem); margin-top: .75rem; }
+  .quote-wrap blockquote { margin-top: 1.5rem; }
+  .quote-wrap cite { margin-top: 1.4rem; }
+  .testimonials { padding-top: 3.5rem; padding-bottom: 4.2rem; }
+  .testimonial-heading h2 { font-size: clamp(2rem, 10.6vw, 3.2rem); white-space: nowrap; }
+  .testimonial-list { margin-top: 2.1rem; --testimonial-gap: 2.45rem; }
+  .contact { padding-top: 5.6rem; padding-bottom: 4.9rem; }
+  .contact .gold-line { margin-top: 4.9rem; }
+  .booking-wrap, .booking-thanks { margin-top: 3.15rem; }
+  .booking-thanks img { margin-bottom: 1.4rem; }
+  .booking-form { gap: 1.8rem; }
+  footer { min-height: 0; padding-top: 8.4rem; padding-bottom: 3.5rem; }
+  footer > p, .footer-contact, .legal { margin-top: clamp(3.5rem, 10.5vw, 7rem); }
+  .footer-contact { gap: 1.4rem; }
+  .socials { margin-top: 2.45rem; }
+  .locations { margin-top: 2.1rem; }
+}
