@@ -28,6 +28,7 @@ export function useBoundaryBackground() {
     const clear = () => {
       main.removeAttribute("data-background-zone");
       main.style.removeProperty("--boundary-background");
+      main.style.removeProperty("--signature-ink");
       document.body.style.removeProperty("--boundary-background");
     };
     const update = () => {
@@ -47,6 +48,15 @@ export function useBoundaryBackground() {
       const color = `color-mix(in oklab, var(${zone.fromColor}) ${(1 - progress) * 100}%, var(${zone.toColor}))`;
       main.dataset["backgroundZone"] = zone.id;
       main.style.setProperty("--boundary-background", color);
+      if (zone.id === "3") {
+        // Move to dark ink before the background lightens to its midpoint;
+        // the signature's fine contrasting edges bridge the polarity change.
+        const inkShare = Math.min(1, Math.max(0, (progress - 0.12) / 0.36));
+        const inkProgress = inkShare * inkShare * (3 - 2 * inkShare);
+        main.style.setProperty("--signature-ink", `color-mix(in oklab, var(--cream-soft) ${(1 - inkProgress) * 100}%, var(--brown))`);
+      } else {
+        main.style.removeProperty("--signature-ink");
+      }
       document.body.style.setProperty("--boundary-background", color);
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };

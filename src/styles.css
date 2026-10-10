@@ -259,7 +259,11 @@ main[data-background-zone="3"] > :is(.films, .quote-section) {
 .quote-wrap { position: relative; max-width: 760px; margin: auto; text-align: center; }
 .quote-mark { position: absolute; left: 0; top: -7rem; color: var(--ghost); font-size: clamp(11rem, 40vw, 18rem); line-height: 1; }
 .portrait { width: 170px; height: 170px; object-fit: cover; border: 2px solid var(--gold); border-radius: 50%; position: relative; z-index: 2; margin: auto; }
-.signature { position: absolute; width: 70%; left: 15%; top: 5rem; opacity: .2; }
+.signature { position: absolute; width: 70%; left: 15%; top: 5rem; opacity: .75; pointer-events: none; }
+.signature > img { display: block; width: 100%; visibility: hidden; }
+.signature::before { content: ""; position: absolute; inset: 0; background: var(--signature-ink, var(--brown)); mask: var(--signature-mask) center / 100% 100% no-repeat; }
+/* Fine opposing edges keep the handwriting legible as its ink changes polarity. */
+.signature { filter: drop-shadow(.5px 0 0 var(--cream-soft)) drop-shadow(-.5px 0 0 var(--brown)); }
 .quote-wrap blockquote { font-family: var(--font-display); font-size: clamp(2.5rem, 7vw, 4.2rem); line-height: 1.35; margin-top: 3rem; }
 .quote-wrap blockquote span { color: color-mix(in oklab, var(--brown) 20%, var(--cream)); }
 .quote-wrap cite { display: block; font-size: 1.7rem; margin-top: 2rem; }

@@ -107,7 +107,7 @@ function Films() {
 }
 
 function QuoteSection() {
-  return <section className="quote-section reveal"><div className="quote-wrap"><span className="quote-mark">”</span><img className="signature" src={signature} alt="Aboobacker Sideeq signature" loading="lazy"/><img className="portrait" src={portrait} alt="Aboobacker Sideeq" loading="lazy"/><blockquote>The Best Thing About<br/><span>Memories,</span> Is Making Them.</blockquote><cite>~ Aboobacker Sideeq</cite></div></section>;
+  return <section className="quote-section reveal"><div className="quote-wrap"><span className="quote-mark">”</span><span className="signature" role="img" aria-label="Aboobacker Sideeq signature" style={{ "--signature-mask": `url("${signature}")` } as React.CSSProperties}><img src={signature} alt="" aria-hidden="true" loading="lazy"/></span><img className="portrait" src={portrait} alt="Aboobacker Sideeq" loading="lazy"/><blockquote>The Best Thing About<br/><span>Memories,</span> Is Making Them.</blockquote><cite>~ Aboobacker Sideeq</cite></div></section>;
 }
 
 function Testimonials() {
