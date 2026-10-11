@@ -13,3 +13,5 @@
 - Recolor the quote signature through its original image alpha mask and the existing boundary hook, with fine opposing edges maintaining legibility during the light-to-dark ink crossover; preserve intrinsic image geometry.
 - Keep testimonial animation isolated in its own component and lifecycle-cleaned hook; measure complete repeated groups with ResizeObserver and wrap pixel offsets so unequal cards loop seamlessly without changing data or surrounding sections.
 - Render the complete testimonial set in a CSS-switched phone column while retaining the original paired columns on larger screens, so hiding a column never hides reviews from the phone loop.
+- Keep package configuration and limits in a browser-safe module, manual pointer/wheel gestures in a cleaned-up hook, and builder selections in per-package React session state; width-relative CSS positions preserve the shallow W without affecting other sections.
+- Package quote requests use the existing WhatsApp number and never represent opening a compose window as verified message delivery, because WhatsApp does not expose delivery confirmation to this site.
