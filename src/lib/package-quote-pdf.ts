@@ -73,7 +73,14 @@ export async function buildQuotePdf(input: QuotePdfInput): Promise<string> {
       ctx.lineWidth = 1.2 * scale;
       roundedRectPath(ctx, 0.6 * scale, 0.6 * scale, canvas.width - 1.2 * scale, canvas.height - 1.2 * scale, R * scale);
       ctx.stroke();
-      doc.addImage(canvas.toDataURL("image/png"), "PNG", M, M, PW, PH, undefined, "FAST");
+      (doc.addImage as (image: string, format: string, x: number, y: number, width: number, height: number) => void)(
+        canvas.toDataURL("image/png"),
+        "PNG",
+        M,
+        M,
+        PW,
+        PH,
+      );
     } else {
       doc.setFillColor("#B8963E");
       doc.roundedRect(M, M, PW, PH, R, R, "F");
