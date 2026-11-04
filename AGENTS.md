@@ -15,3 +15,4 @@
 - Render the complete testimonial set in a CSS-switched phone column while retaining the original paired columns on larger screens, so hiding a column never hides reviews from the phone loop.
 - Keep package configuration and limits in a browser-safe module, manual pointer/wheel gestures in a cleaned-up hook, and builder selections in per-package React session state; width-relative CSS positions preserve the shallow W without affecting other sections.
 - Package quote requests use the existing WhatsApp number and never represent opening a compose window as verified message delivery, because WhatsApp does not expose delivery confirmation to this site.
+- Embed the quote PDF metallic background as high-quality JPEG, not PNG; a full-page gradient PNG is ~7 MB and would exceed the quote-request payload limit while text stays vector.

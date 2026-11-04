@@ -71,11 +71,16 @@ export async function buildQuotePdf(input: QuotePdfInput): Promise<string> {
       ctx.restore();
       ctx.strokeStyle = BROWN;
       ctx.lineWidth = 1.2 * scale;
-      roundedRectPath(ctx, 0.6 * scale, 0.6 * scale, canvas.width - 1.2 * scale, canvas.height - 1.2 * scale, R * scale);
+      ctx.save();
+      ctx.translate(0.6 * scale, 0.6 * scale);
+      roundedRectPath(ctx, canvas.width - 1.2 * scale, canvas.height - 1.2 * scale, R * scale);
       ctx.stroke();
+      ctx.restore();
       (doc.addImage as (image: string, format: string, x: number, y: number, width: number, height: number) => void)(
-        canvas.toDataURL("image/png"),
-        "PNG",
+        // JPEG keeps the gradient panel small (PNG of a full-page gradient is ~7 MB and
+        // would exceed the quote-request payload limit); text is drawn as vector on top.
+        canvas.toDataURL("image/jpeg", 0.92),
+        "JPEG",
         M,
         M,
         PW,

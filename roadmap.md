@@ -6,6 +6,6 @@
 - [x] Match testimonial columns at one pixel-per-second speed; widen the centered block by 25% where screen space permits, preserving mobile gutters.
 - [x] Verify unequal-height columns, phone/desktop appearance, and clean preview build.
 - [x] Fit all phone testimonials into a compact fixed-card-height single-column loop; verify full content, touch pause, unchanged tablet/desktop, and clean build.
-- [ ] Add responsive metallic Our Packages cards and manual touch/mouse/trackpad rotation.
-- [ ] Add package builder, session saving, tier-specific gift reveal and WhatsApp quote handoff.
-- [ ] Test package rules and phone/tablet/desktop layout and flows; verify preview health.
+- [x] Add responsive metallic Our Packages cards and manual touch/mouse/trackpad rotation.
+- [x] Add package builder, session saving, tier-specific gift reveal and WhatsApp quote handoff.
+- [x] Test package rules and phone/tablet/desktop layout and flows; verify preview health.

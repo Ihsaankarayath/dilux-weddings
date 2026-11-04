@@ -8,39 +8,39 @@ test("Signature includes the free gift", () => { expect(includesGazette("signatu
 test("Grand includes the free gift", () => { expect(includesGazette("grand")).toBe(true); });
 
 test("Essential steppers stop at 1-2 photographers, 3-6 hours, 150-300 photos", () => {
-  const limits = PACKAGES[0]!.limits;
+  const limits = PACKAGES[0].limits;
   expect(adjustSelection(2, 1, limits.photographers)).toBe(2);
   expect(adjustSelection(1, -1, limits.photographers)).toBe(1);
   expect(adjustSelection(6, 1, limits.hours)).toBe(6);
   expect(adjustSelection(3, -1, limits.hours)).toBe(3);
-  expect(adjustSelection(300, 50, limits.photos)).toBe(300);
-  expect(adjustSelection(150, -50, limits.photos)).toBe(150);
-  expect(adjustSelection(200, 50, limits.photos)).toBe(250);
+  expect(adjustSelection(300, 1, limits.photos)).toBe(300);
+  expect(adjustSelection(150, -1, limits.photos)).toBe(150);
+  expect(adjustSelection(200, 1, limits.photos)).toBe(250);
 });
 
 test("Signature steppers stop at 1-3 photographers, 6-10 hours, 300-600 photos", () => {
-  const limits = PACKAGES[1]!.limits;
+  const limits = PACKAGES[1].limits;
   expect(adjustSelection(3, 1, limits.photographers)).toBe(3);
   expect(adjustSelection(1, -1, limits.photographers)).toBe(1);
   expect(adjustSelection(10, 1, limits.hours)).toBe(10);
   expect(adjustSelection(6, -1, limits.hours)).toBe(6);
-  expect(adjustSelection(600, 50, limits.photos)).toBe(600);
-  expect(adjustSelection(300, -50, limits.photos)).toBe(300);
+  expect(adjustSelection(600, 1, limits.photos)).toBe(600);
+  expect(adjustSelection(300, -1, limits.photos)).toBe(300);
 });
 
 test("Grand steppers stop at 2-5 photographers, 8-14 hours, 500-1000 photos", () => {
-  const limits = PACKAGES[2]!.limits;
+  const limits = PACKAGES[2].limits;
   expect(adjustSelection(5, 1, limits.photographers)).toBe(5);
   expect(adjustSelection(2, -1, limits.photographers)).toBe(2);
   expect(adjustSelection(14, 1, limits.hours)).toBe(14);
   expect(adjustSelection(8, -1, limits.hours)).toBe(8);
-  expect(adjustSelection(1000, 50, limits.photos)).toBe(1000);
-  expect(adjustSelection(500, -50, limits.photos)).toBe(500);
+  expect(adjustSelection(1000, 1, limits.photos)).toBe(1000);
+  expect(adjustSelection(500, -1, limits.photos)).toBe(500);
 });
 
 test("every tier default sits inside its own limits", () => {
   for (const tier of PACKAGES) {
-    for (const key of ["photographers", "hours", "photos"] as const) {
+    for (const key of ["photographers", "hours", "photos"]) {
       const [min, max] = tier.limits[key];
       expect(tier.defaults[key] >= min).toBe(true);
       expect(tier.defaults[key] <= max).toBe(true);
@@ -49,7 +49,7 @@ test("every tier default sits inside its own limits", () => {
 });
 
 test("stale saved selections are clamped into the tier's limits", () => {
-  const signature = PACKAGES[1]!;
+  const signature = PACKAGES[1];
   expect(clampSelections({ photographers: 9, hours: 2, photos: 1500, film: true }, signature.limits)).toEqual({ photographers: 3, hours: 6, photos: 600, film: true });
 });
 
