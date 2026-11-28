@@ -16,3 +16,4 @@
 - Keep package configuration and limits in a browser-safe module, manual pointer/wheel gestures in a cleaned-up hook, and builder selections in per-package React session state; width-relative CSS positions preserve the shallow W without affecting other sections.
 - Generate and download package quote PDFs in the browser before opening the existing WhatsApp handoff; do not email package quotes or claim a draft message was sent.
 - Embed the quote PDF metallic background as high-quality JPEG, not PNG; a full-page gradient PNG is ~7 MB and would exceed the quote-request payload limit while text stays vector.
+- Keep anonymous enquiry submission insert-only and validate form-shaped values in row security, because public booking must not expose stored enquiries.
