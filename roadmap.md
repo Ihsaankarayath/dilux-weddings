@@ -1,4 +1,4 @@
-- [ ] Remove package-quote email delivery and make the PDF downloadable before WhatsApp handoff; verify phone and desktop flows.
+- [x] Remove package-quote email delivery and make the PDF downloadable before WhatsApp handoff; verify phone and desktop flows.
 - [x] Add majority-coverage background behavior only at the three requested boundaries.
 - [x] Verify slow and fast scrolling on phone and desktop and clean preview build.
 - [x] Convert only testimonials to fixed-height independent measured loops, preserving card designs.

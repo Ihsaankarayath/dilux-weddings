@@ -14,7 +14,7 @@ import {
   type Selections,
 } from "@/lib/packages";
 import { buildQuotePdf } from "@/lib/package-quote-pdf";
-import { submitPackageQuote } from "@/lib/package-quote.functions";
+import { downloadQuotePdf } from "@/lib/package-quote-download";
 
 const fields: { key: NumericField; label: string }[] = [
   { key: "photographers", label: "Photographers" },
@@ -28,10 +28,11 @@ type PackageSession = {
   choices: Partial<Record<PackageId, Selections>>;
   giftSeen: Partial<Record<PackageId, boolean>>;
   requested: Partial<Record<PackageId, boolean>>;
+  pdfReady: Partial<Record<PackageId, boolean>>;
   active: PackageId | null;
 };
 
-const emptySession = (): PackageSession => ({ choices: {}, giftSeen: {}, requested: {}, active: null });
+const emptySession = (): PackageSession => ({ choices: {}, giftSeen: {}, requested: {}, pdfReady: {}, active: null });
 
 function readSession(): PackageSession {
   if (typeof window === "undefined") return emptySession();
@@ -62,6 +63,7 @@ export function OurPackages() {
   const [saved, setSaved] = useState(false);
   const [screen, setScreen] = useState<"builder" | "gift" | "request">("builder");
   const [contactError, setContactError] = useState(false);
+  const [pdfStatus, setPdfStatus] = useState<"idle" | "preparing" | "ready" | "failed">("idle");
   const rotate = (direction: "left" | "right") => setCenter(value => rotatePackage(value, direction));
   const stageRef = usePackageGestures(rotate);
   const tier = PACKAGES.find(item => item.id === builder);
@@ -79,9 +81,10 @@ export function OurPackages() {
     setBuilder(state.active);
     setScreen(state.requested[state.active] ? "request" : "builder");
     setSaved(Boolean(state.choices[state.active]));
+    setPdfStatus(state.pdfReady[state.active] ? "ready" : state.requested[state.active] ? "failed" : "idle");
   }, []);
 
-  const persist = () => writeSession({ choices, giftSeen, requested, active: builder });
+  const persist = () => writeSession({ choices, giftSeen, requested, pdfReady: readSession().pdfReady, active: builder });
   const persistPatch = (patch: Partial<PackageSession>) => writeSession({ ...readSession(), ...patch });
 
   const open = (id: PackageId) => {
@@ -90,6 +93,7 @@ export function OurPackages() {
     setGiftSeen(previous => ({ ...previous, [id]: false }));
     setScreen(requested[id] ? "request" : "builder");
     setContactError(false);
+    setPdfStatus(requested[id] ? (readSession().pdfReady[id] ? "ready" : "failed") : "idle");
     persistPatch({ active: id });
   };
   const back = () => {
@@ -114,48 +118,52 @@ export function OurPackages() {
     writeSession({ ...readSession(), choices: nextChoices, giftSeen: nextGiftSeen, requested, active: tier.id });
     if (includesGazette(tier.id) && !giftSeen[tier.id]) setScreen("gift");
   };
+  const createQuotePdfDownload = async (packageId: PackageId, packageName: string, selection: Selections, gift: boolean) => {
+    setPdfStatus("preparing");
+    try {
+      const pdf = await buildQuotePdf({
+        packageName,
+        photographers: selection.photographers,
+        hours: selection.hours,
+        photos: selection.photos,
+        film: selection.film,
+        gift,
+      });
+      const filename = `Dilux-Weddings-Quote-${packageName.replaceAll(" ", "-")}.pdf`;
+      downloadQuotePdf(pdf, filename);
+      setPdfStatus("ready");
+      const session = readSession();
+      writeSession({ ...session, pdfReady: { ...session.pdfReady, [packageId]: true }, active: packageId });
+      return true;
+    } catch (error) {
+      console.error("Quote PDF generation or download failed", error);
+      setPdfStatus("failed");
+      return false;
+    }
+  };
   const request = () => {
     if (!tier || !selections || !saved) return;
     const gift = includesGazette(tier.id);
-    // Show and persist the confirmation before handing off to WhatsApp, so it
-    // survives the app switch and any reload the mobile browser performs.
+    // Reserve a window in this tap so the delayed PDF generation cannot trigger popup blocking.
+    const contact = window.open("about:blank", "_blank");
+    if (contact) contact.opener = null;
+    else setContactError(true);
+    // Preserve the request state before the app switches to the downloaded file or WhatsApp.
     const nextRequested = { ...requested, [tier.id]: true };
+    const nextPdfReady = { ...readSession().pdfReady, [tier.id]: false };
     setRequested(nextRequested);
     setScreen("request");
     writeSession({
       choices: { ...choices, [tier.id]: { ...selections } },
       giftSeen,
       requested: nextRequested,
+      pdfReady: nextPdfReady,
       active: tier.id,
     });
-    void buildQuotePdf({
-      packageName: tier.name,
-      photographers: selections.photographers,
-      hours: selections.hours,
-      photos: selections.photos,
-      film: selections.film,
-      gift,
-    })
-      .then(pdf =>
-        submitPackageQuote({
-          data: {
-            packageName: tier.name,
-            photographers: selections.photographers,
-            hours: selections.hours,
-            photos: selections.photos,
-            film: selections.film,
-            gift,
-            pdf,
-          },
-        }),
-      )
-      .catch(error => console.error("Quote PDF or email failed", error));
-    const contact = window.open(`https://wa.me/917012707814?text=${encodeURIComponent(quoteText(tier.name, selections, gift))}`, "_blank");
-    if (!contact) {
-      setContactError(true);
-      return;
-    }
-    contact.opener = null;
+    const whatsappUrl = `https://wa.me/917012707814?text=${encodeURIComponent(quoteText(tier.name, selections, gift))}`;
+    void createQuotePdfDownload(tier.id, tier.name, selections, gift).then(() => {
+      if (contact) contact.location.href = whatsappUrl;
+    });
   };
   return (
     <section id="packages" className="our-packages" aria-labelledby="packages-title">
@@ -234,8 +242,19 @@ export function OurPackages() {
                 <span className="package-ornament" aria-hidden>
                   ✦
                 </span>
-                <h3>Your Request Has Been Sent</h3>
-                <p>We’ve received your customized plan and will be in touch shortly to confirm the details.</p>
+                <h3>{pdfStatus === "ready" ? "Your Quote Is Ready" : pdfStatus === "failed" ? "Your Quote PDF Needs Another Try" : "Preparing Your Quote"}</h3>
+                {pdfStatus === "ready" ? (
+                  <p>Your quote PDF has downloaded. Attach <strong>Dilux-Weddings-Quote-{tier.name.replaceAll(" ", "-")}.pdf</strong> to your WhatsApp message before sending it.</p>
+                ) : pdfStatus === "failed" ? (
+                  <>
+                    <p>The PDF couldn’t be prepared. You can still message us on WhatsApp, or try downloading the PDF again.</p>
+                    <Button variant="outline" className="package-action" onClick={() => void createQuotePdfDownload(tier.id, tier.name, selections, includesGazette(tier.id))}>
+                      DOWNLOAD QUOTE PDF
+                    </Button>
+                  </>
+                ) : (
+                  <p>We’re preparing your PDF before opening WhatsApp.</p>
+                )}
                 {contactError && (
                   <p className="package-contact-error">
                     WhatsApp didn’t open — <a href="https://wa.me/917012707814" target="_blank" rel="noreferrer">message us on WhatsApp</a>.
