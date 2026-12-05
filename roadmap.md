@@ -10,3 +10,4 @@
 - [x] Add responsive metallic Our Packages cards and manual touch/mouse/trackpad rotation.
 - [x] Add package builder, session saving, tier-specific gift reveal and WhatsApp quote handoff.
 - [x] Test package rules and phone/tablet/desktop layout and flows; verify preview health.
+- [ ] Match the uploaded package reference's exact slot map, transform origins, gesture thresholds and card/builder presentation; verify and share a phone/desktop screenshot.

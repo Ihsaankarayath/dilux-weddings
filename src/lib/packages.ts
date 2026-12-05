@@ -2,6 +2,27 @@ export type PackageId = "essential" | "signature" | "grand";
 export type Selections = { photographers: number; hours: number; photos: number; film: boolean };
 export type NumericField = "photographers" | "hours" | "photos";
 export type TierLimits = Record<NumericField, [number, number, number]>;
+export const PACKAGE_SLOTS = [
+  { x: -150, y: 10, rot: -16, scale: 0.86, z: 2, origin: "top center" },
+  { x: 0, y: -10, rot: 0, scale: 1, z: 3, origin: "center" },
+  { x: 150, y: 10, rot: 16, scale: 0.86, z: 2, origin: "top center" },
+] as const;
+export type PackageSlot = (typeof PACKAGE_SLOTS)[number];
+
+function responsiveOffset(value: number, pixelLimit: number, cqwLimit: number) {
+  if (value === 0) return "0px";
+  const ratio = Math.abs(value) / pixelLimit;
+  const cqw = `${(cqwLimit * ratio).toFixed(4)}cqw`;
+  const offset = `min(${Math.abs(value)}px, ${cqw})`;
+  return value < 0 ? `calc(0px - ${offset})` : offset;
+}
+
+export function packageTransform(slot: PackageSlot) {
+  const x = responsiveOffset(slot.x, 150, 27.3913);
+  const y = responsiveOffset(slot.y, 10, 1.8261);
+  return `translate(-50%,-50%) translate(${x}, ${y}) rotate(${slot.rot}deg) scale(${slot.scale})`;
+}
+
 export const PACKAGES: { id: PackageId; name: string; defaults: Selections; limits: TierLimits }[] = [
   { id: "essential", name: "Essential", defaults: { photographers: 1, hours: 6, photos: 200, film: false }, limits: { photographers: [1, 2, 1], hours: [3, 6, 1], photos: [150, 300, 50] } },
   { id: "signature", name: "Signature", defaults: { photographers: 2, hours: 8, photos: 400, film: true }, limits: { photographers: [1, 3, 1], hours: [6, 10, 1], photos: [300, 600, 50] } },

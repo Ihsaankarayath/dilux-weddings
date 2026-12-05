@@ -4,9 +4,11 @@ import { Button } from "@/components/ui/button";
 import { usePackageGestures } from "@/hooks/use-package-gestures";
 import {
   PACKAGES,
+  PACKAGE_SLOTS,
   adjustSelection,
   clampSelections,
   includesGazette,
+  packageTransform,
   quoteText,
   rotatePackage,
   type NumericField,
@@ -55,7 +57,7 @@ function writeSession(session: PackageSession) {
 }
 
 export function OurPackages() {
-  const [center, setCenter] = useState(0);
+  const [center, setCenter] = useState(1);
   const [builder, setBuilder] = useState<PackageId | null>(null);
   const [choices, setChoices] = useState<Partial<Record<PackageId, Selections>>>({});
   const [giftSeen, setGiftSeen] = useState<Partial<Record<PackageId, boolean>>>({});
@@ -189,10 +191,25 @@ export function OurPackages() {
         }}
       >
         {PACKAGES.map((item, index) => {
-          const slot = (index - center + 3) % 3;
-          const position = slot === 0 ? "center" : slot === 1 ? "right" : "left";
+          const relativeSlot = (index - center + 3) % 3;
+          const slotIndex = relativeSlot === 0 ? 1 : relativeSlot === 1 ? 2 : 0;
+          const slot = PACKAGE_SLOTS[slotIndex];
+          if (!slot) return null;
+          const position = slotIndex === 1 ? "center" : slotIndex === 2 ? "right" : "left";
           return (
-            <article key={item.id} className={`package-card package-card-${position}`} aria-label={`${item.name} package${slot === 0 ? ", selected" : ""}`}>
+            <article
+              key={item.id}
+              className={`package-card package-card-${position}`}
+              aria-label={`${item.name} package${position === "center" ? ", selected" : ""}`}
+              style={{
+                left: "50%",
+                top: "50%",
+                zIndex: slot.z,
+                opacity: slot.z === 3 ? 1 : 0.92,
+                transformOrigin: slot.origin,
+                transform: packageTransform(slot),
+              }}
+            >
               <span className="package-eyebrow">{item.name.toUpperCase()}</span>
               <h3>{item.name}</h3>
               <ul>
@@ -201,7 +218,7 @@ export function OurPackages() {
                 <li>— {item.defaults.photos} edited photographs</li>
                 <li>— {item.defaults.film ? "Cinematic highlight film" : "Photography collection"}</li>
               </ul>
-              <Button variant="outline" className="package-action package-card-action" disabled={slot !== 0} tabIndex={slot === 0 ? 0 : -1} onClick={() => open(item.id)}>
+              <Button variant="outline" className="package-action package-card-action" disabled={position !== "center"} tabIndex={position === "center" ? 0 : -1} onClick={() => open(item.id)}>
                 CUSTOMIZE
               </Button>
             </article>
@@ -320,7 +337,7 @@ export function OurPackages() {
                   </div>
                 )}
                 <div className="package-builder-actions">
-                  <Button variant="outline" className="package-action" onClick={save}>
+                  <Button variant="outline" className="package-action package-save-action" onClick={save}>
                     {saved ? (
                       <>
                         SAVED <Check />
@@ -329,7 +346,7 @@ export function OurPackages() {
                       "SAVE MY SELECTIONS"
                     )}
                   </Button>
-                  <Button variant="outline" className="package-action" disabled={!saved} onClick={request}>
+                  <Button variant="outline" className="package-action package-request-action" disabled={!saved} onClick={request}>
                     REQUEST THIS QUOTE
                   </Button>
                 </div>
