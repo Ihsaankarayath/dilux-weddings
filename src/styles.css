@@ -158,6 +158,7 @@
   --ghost: oklch(0.78 0.045 83 / 18%);
   --whatsapp: oklch(0.72 0.2 145);
   --metallic-gold: linear-gradient(135deg, var(--gold) 0%, var(--taupe) 19%, var(--cream-soft) 34%, var(--gold) 53%, var(--taupe) 69%, var(--cream) 83%, var(--gold) 100%);
+  --package-card-gold: linear-gradient(135deg, #8a6c2f 0%, #e9d6a3 22%, #fdf3d9 42%, #c9a24f 58%, #f6e4b0 75%, #8a6c2f 100%);
   --package-shadow: 0 12px 24px color-mix(in oklab, var(--brown) 14%, transparent);
 }
 
@@ -523,7 +524,7 @@ img, video, iframe { max-width: 100%; }
 .package-stage[hidden] { display: none; }
 .package-stage:active { cursor: grabbing; }
 .package-stage:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
-.package-card { position: absolute; width: min(230px, 42cqw); height: min(360px, 65.7391cqw); display: flex; flex-direction: column; padding: min(22px, 4.0174cqw) min(20px, 3.6522cqw); background: var(--metallic-gold); color: var(--brown); border: 1px solid var(--gold); border-radius: min(22px, 4.0174cqw); box-shadow: var(--package-shadow), inset 0 0 0 1px color-mix(in oklab, var(--cream) 30%, transparent); transition: transform .5s cubic-bezier(.22,.8,.3,1), opacity .5s ease; }
+.package-card { position: absolute; width: min(230px, 42cqw); height: min(360px, 65.7391cqw); display: flex; flex-direction: column; padding: min(22px, 4.0174cqw) min(20px, 3.6522cqw); background: var(--package-card-gold); color: var(--brown); border: 1px solid var(--gold); border-radius: min(22px, 4.0174cqw); box-shadow: var(--package-shadow), inset 0 0 0 1px color-mix(in oklab, var(--cream) 30%, transparent); transition: transform .5s cubic-bezier(.22,.8,.3,1), opacity .5s ease; }
 .package-card-left, .package-card-center, .package-card-right { will-change: transform; }
 .package-eyebrow { font-family: var(--font-sans); font-size: clamp(.45rem, 1.8261cqw, .625rem); letter-spacing: .12em; text-align: center; opacity: .7; margin-bottom: .375rem; }
 .package-card h3 { font-family: var(--font-serif); font-style: italic; font-size: clamp(1rem, 4.745cqw, 1.625rem); line-height: 1.18; font-weight: 600; text-align: center; margin: .125rem 0 .625rem; }
