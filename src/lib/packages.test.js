@@ -3,19 +3,19 @@ import { PACKAGES, PACKAGE_SLOTS, packageTransform, rotatePackage, includesGazet
 
 test("package slots match the uploaded reference values and transform origins", () => {
   expect(PACKAGE_SLOTS).toEqual([
-    { x: -150, y: 10, rot: -16, scale: 0.86, z: 2, origin: "top center" },
+    { x: -187.5, y: 10, rot: -16, scale: 0.86, z: 2, origin: "top center" },
     { x: 0, y: -10, rot: 0, scale: 1, z: 3, origin: "center" },
-    { x: 150, y: 10, rot: 16, scale: 0.86, z: 2, origin: "top center" },
+    { x: 187.5, y: 10, rot: 16, scale: 0.86, z: 2, origin: "top center" },
   ]);
 });
 
 test("package transforms use the reference order and proportional container offsets", () => {
   expect(packageTransform(PACKAGE_SLOTS[0])).toBe(
-    "translate(-50%,-50%) translate(calc(0px - min(150px, 27.3913cqw)), min(10px, 1.8261cqw)) rotate(-16deg) scale(0.86)",
+    "translate(-50%,-50%) translate(calc(0px - min(187.5px, 31.8cqw)), min(10px, 1.8261cqw)) rotate(-16deg) scale(0.86)",
   );
   expect(packageTransform(PACKAGE_SLOTS[1])).toBe("translate(-50%,-50%) translate(0px, calc(0px - min(10px, 1.8261cqw))) rotate(0deg) scale(1)");
   expect(packageTransform(PACKAGE_SLOTS[2])).toBe(
-    "translate(-50%,-50%) translate(min(150px, 27.3913cqw), min(10px, 1.8261cqw)) rotate(16deg) scale(0.86)",
+    "translate(-50%,-50%) translate(min(187.5px, 31.8cqw), min(10px, 1.8261cqw)) rotate(16deg) scale(0.86)",
   );
 });
 

@@ -3,9 +3,9 @@ export type Selections = { photographers: number; hours: number; photos: number;
 export type NumericField = "photographers" | "hours" | "photos";
 export type TierLimits = Record<NumericField, [number, number, number]>;
 export const PACKAGE_SLOTS = [
-  { x: -150, y: 10, rot: -16, scale: 0.86, z: 2, origin: "top center" },
+  { x: -187.5, y: 10, rot: -16, scale: 0.86, z: 2, origin: "top center" },
   { x: 0, y: -10, rot: 0, scale: 1, z: 3, origin: "center" },
-  { x: 150, y: 10, rot: 16, scale: 0.86, z: 2, origin: "top center" },
+  { x: 187.5, y: 10, rot: 16, scale: 0.86, z: 2, origin: "top center" },
 ] as const;
 export type PackageSlot = (typeof PACKAGE_SLOTS)[number];
 
@@ -18,7 +18,7 @@ function responsiveOffset(value: number, pixelLimit: number, cqwLimit: number) {
 }
 
 export function packageTransform(slot: PackageSlot) {
-  const x = responsiveOffset(slot.x, 150, 27.3913);
+  const x = responsiveOffset(slot.x, 187.5, 31.8);
   const y = responsiveOffset(slot.y, 10, 1.8261);
   return `translate(-50%,-50%) translate(${x}, ${y}) rotate(${slot.rot}deg) scale(${slot.scale})`;
 }

@@ -11,3 +11,5 @@
 - [x] Add package builder, session saving, tier-specific gift reveal and WhatsApp quote handoff.
 - [x] Test package rules and phone/tablet/desktop layout and flows; verify preview health.
 - [x] Match the uploaded package reference's exact slot map, transform origins, gesture thresholds and card/builder presentation; verify and share a phone/desktop screenshot.
+- [ ] Scale package cards and their content to the reference's 1.25× dimensions and align badge, title, feature list, and Customize button.
+- [ ] Verify package tests, phone/desktop card visibility, preview health, and provide screenshots.
