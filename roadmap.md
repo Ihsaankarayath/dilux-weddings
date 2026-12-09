@@ -13,3 +13,4 @@
 - [x] Match the uploaded package reference's exact slot map, transform origins, gesture thresholds and card/builder presentation; verify and share a phone/desktop screenshot.
 - [ ] Scale package cards and their content to the reference's 1.25× dimensions and align badge, title, feature list, and Customize button.
 - [ ] Verify package tests, phone/desktop card visibility, preview health, and provide screenshots.
+- [x] Apply the exact reference gold gradients, shadows, inner borders, and dark button/toggle colors to the package cards, builder, gift reveal, and quote-ready panel.
