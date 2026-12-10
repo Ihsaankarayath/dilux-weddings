@@ -158,14 +158,19 @@
   --ghost: oklch(0.78 0.045 83 / 18%);
   --whatsapp: oklch(0.72 0.2 145);
   --metallic-gold: linear-gradient(135deg, var(--gold) 0%, var(--taupe) 19%, var(--cream-soft) 34%, var(--gold) 53%, var(--taupe) 69%, var(--cream) 83%, var(--gold) 100%);
-  --package-card-gold: linear-gradient(135deg, #8a6c2f 0%, #e9d6a3 22%, #fdf3d9 42%, #c9a24f 58%, #f6e4b0 75%, #8a6c2f 100%);
-  --package-builder-gold: linear-gradient(160deg, #fdf3d9 0%, #f6e4b0 35%, #e9d6a3 65%, #c9a24f 100%);
+  --gold1: #8a6c2f;
+  --gold2: #e9d6a3;
+  --gold3: #fdf3d9;
+  --gold4: #c9a24f;
+  --gold5: #f6e4b0;
+  --package-card-gold: linear-gradient(135deg, var(--gold1) 0%, var(--gold2) 22%, var(--gold3) 42%, var(--gold4) 58%, var(--gold5) 75%, var(--gold1) 100%);
+  --package-builder-gold: var(--package-card-gold);
   --package-card-shadow: 0 12px 28px rgba(60,40,10,.35), inset 0 0 0 1px rgba(255,255,255,.3);
-  --package-builder-shadow: 0 14px 30px rgba(60,40,10,.3), inset 0 0 0 1px rgba(255,255,255,.35);
+  --package-builder-shadow: var(--package-card-shadow);
   --package-dark: #2e2416;
-  --package-dark-hover: #4a3a22;
+  --package-dark-hover: #2e2416;
   --package-light: #f3e6c4;
-  --package-toggle-off: rgba(46,36,22,.25);
+  --package-toggle-off: #2e2416;
   --package-toggle-knob: #fdf3d9;
 }
 

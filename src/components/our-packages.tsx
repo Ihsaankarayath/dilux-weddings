@@ -205,7 +205,6 @@ export function OurPackages() {
                 left: "50%",
                 top: "50%",
                 zIndex: slot.z,
-                opacity: slot.z === 3 ? 1 : 0.92,
                 transformOrigin: slot.origin,
                 transform: packageTransform(slot),
               }}
