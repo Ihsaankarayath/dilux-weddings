@@ -17,3 +17,4 @@
 - Generate and download package quote PDFs in the browser before opening the existing WhatsApp handoff; do not email package quotes or claim a draft message was sent.
 - Embed the quote PDF metallic background as high-quality JPEG, not PNG; a full-page gradient PNG is ~7 MB and would exceed the quote-request payload limit while text stays vector.
 - Keep anonymous enquiry submission insert-only and validate form-shaped values in row security, because public booking must not expose stored enquiries.
+- Define site-wide typography with CSS `@theme` tokens in `src/styles.css`; load remote font stylesheets from the root route head and attached fonts through local `@font-face` files, because Tailwind v4 cannot resolve remote CSS imports.
